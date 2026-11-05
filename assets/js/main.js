@@ -20,10 +20,12 @@ if (isReloadNavigation && pageName === "index.html") {
 
 const createMedia = (project, className = "project-media") => {
   if (project.coverType === "video") {
-    const controls = className.includes("detail-media") ? " controls" : "";
-    const preload = className.includes("detail-media") ? "auto" : "metadata";
+    const isDetail = className.includes("detail-media");
+    const controls = isDetail ? " controls" : "";
+    const autoplay = isDetail ? " autoplay" : "";
+    const preload = isDetail ? "auto" : "metadata";
     return `
-      <video class="${className}" src="${project.cover}" autoplay muted loop${controls} playsinline preload="${preload}"></video>
+      <video class="${className}" src="${project.cover}"${autoplay} muted loop${controls} playsinline preload="${preload}"></video>
     `;
   }
 
@@ -140,6 +142,70 @@ const renderProjectsGrid = () => {
   if (!grid) return;
 
   grid.innerHTML = projects.map(projectCard).join("");
+};
+
+const setupCardVideoPlayback = () => {
+  const visibleVideos = new Set();
+  const updatePlayback = (video) => {
+    if (visibleVideos.has(video) && !document.hidden) {
+      if (video.paused) video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visibleVideos.add(target);
+        else visibleVideos.delete(target);
+        updatePlayback(target);
+      });
+    },
+    { rootMargin: "500px 800px" }
+  );
+
+  const observeVideos = () => {
+    document.querySelectorAll(".project-card video").forEach((video) => observer.observe(video));
+  };
+
+  observeVideos();
+  const rail = document.querySelector("#homeProjectRail");
+  if (rail) {
+    new MutationObserver(() => {
+      visibleVideos.forEach((video) => {
+        if (!video.isConnected) {
+          video.pause();
+          visibleVideos.delete(video);
+        }
+      });
+      observeVideos();
+    }).observe(rail, { childList: true });
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    visibleVideos.forEach(updatePlayback);
+  });
+};
+
+const setupHeroVideoPlayback = () => {
+  const video = document.querySelector("#heroVideo");
+  if (!video) return;
+
+  let isVisible = false;
+  const updatePlayback = () => {
+    if (isVisible && !document.hidden) {
+      if (video.paused) video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
+
+  new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(video);
+  document.addEventListener("visibilitychange", updatePlayback);
 };
 
 const renderArtworkGrid = () => {
@@ -557,6 +623,8 @@ const setupAutoScroll = () => {
     let hasSetInitialPosition = false;
     let nudgeSpeed = 0;
     let nudgeUntil = 0;
+    let canScroll = false;
+    let isVisible = false;
 
     const currentSpeed = () => speed + Math.min(window.innerWidth, 2200) * responsiveBoost;
 
@@ -582,7 +650,8 @@ const setupAutoScroll = () => {
       } else {
         loopPoint = element.scrollWidth / 3;
       }
-      if (!loopPoint) return;
+      canScroll = loopPoint > 0 && element.scrollWidth > element.clientWidth;
+      if (!canScroll) return;
 
       if (!hasSetInitialPosition && centerStartItem()) {
         hasSetInitialPosition = true;
@@ -613,6 +682,12 @@ const setupAutoScroll = () => {
       measure();
       if (preservePosition && loopPoint) element.scrollLeft = loopPoint * (1 + phase);
     });
+    new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { rootMargin: "200px" }
+    ).observe(element);
     window.requestAnimationFrame(() => {
       measure();
       window.requestAnimationFrame(measure);
@@ -628,9 +703,7 @@ const setupAutoScroll = () => {
       const delta = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const canScroll = element.scrollWidth > element.clientWidth;
-
-      if (canScroll) {
+      if (isVisible && canScroll && !document.hidden) {
         const boost = now < nudgeUntil ? nudgeSpeed : 0;
         element.scrollLeft += (currentSpeed() + boost) * delta;
         normalize();
@@ -786,6 +859,8 @@ setupLogoLoader();
 renderSoftware();
 renderHomeProjects();
 renderProjectsGrid();
+setupCardVideoPlayback();
+setupHeroVideoPlayback();
 renderArtworkGrid();
 setupArtworkLightbox();
 renderProjectDetail();
