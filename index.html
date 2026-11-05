@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@
         </a>
 
         <nav class="main-nav" aria-label="Primary navigation">
-          <a href="#showreel" aria-current="page">Demo Reel</a>
+          <a href="#top" aria-current="page">Demo Reel</a>
           <a href="projects.html">Projects</a>
           <a href="artwork.html">Artwork</a>
           <a href="about.html">About</a>
@@ -59,18 +59,19 @@
 
       <main>
         <section class="hero" id="showreel" aria-label="Demo reel hero">
-          <video
-            class="hero-video"
-            id="heroVideo"
-            src="assets/media/showreel.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-          ></video>
-          <div class="hero-scrim"></div>
-          <div class="hero-grid"></div>
-          <a class="hero-video-link" href="project.html?slug=showreel-2026" aria-label="Open demo reel project"></a>
+          <div class="hero-media">
+            <video
+              class="hero-video"
+              id="heroVideo"
+              src="assets/media/showreel.mp4?v=5"
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
+            <div class="hero-scrim"></div>
+            <a class="hero-video-link" href="project.html?slug=showreel-2026" aria-label="Open demo reel project"></a>
+          </div>
 
           <div class="hero-content" data-reveal>
             <a class="hero-title-link" href="project.html?slug=showreel-2026" aria-label="Open demo reel project">
@@ -139,7 +140,7 @@
       <footer class="site-footer" data-reveal>
         <div class="footer-main">
           <div class="footer-brand-block">
-            <a class="footer-logo" href="index.html#showreel" aria-label="Back to demoreel">
+            <a class="footer-logo" href="index.html#top" aria-label="Back to demoreel">
               <img src="assets/images/logo-green.png" alt="AKB VFX logo" />
             </a>
             <div class="footer-copy">

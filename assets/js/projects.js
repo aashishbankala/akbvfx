@@ -217,13 +217,14 @@ window.AKBVFX_PROJECTS = [
     software: ["Maya", "Substance Painter", "Houdini", "Nuke", "Cinema 4D", "Premiere Pro"],
     renderer: "Arnold / Redshift / Karma",
     coverType: "video",
-    cover: "assets/media/showreel.mp4",
+    cover: "assets/media/showreel.mp4?v=5",
     description:
       "A curated demoreel landing piece for Aashish Kumar Bankala, bringing together Maya, Substance Painter, Houdini, Nuke, Cinema 4D, and Premiere Pro work across compositing, FX, CG integration, and cinematic VFX presentation.",
     gallery: [
       {
         type: "video",
-        src: "assets/media/showreel.mp4",
+        src: "assets/media/showreel.mp4?v=5",
+        layout: "wide",
         caption: "Full demoreel playback.",
       },
     ],

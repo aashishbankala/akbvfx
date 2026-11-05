@@ -23,13 +23,6 @@ window.AKBVFX_ARTWORK = [
     layout: "dark",
   },
   {
-    title: "Glorious Purpose - Charcoal",
-    type: "image",
-    src: "assets/media/artwork/project-3.jpeg",
-    ratio: "1172 / 1600",
-    layout: "figure",
-  },
-  {
     title: "Historic Architecture 3-Point Perspective Study - Graphite & Charcoal",
     type: "image",
     src: "assets/media/artwork/whatsapp-2025-01-20-11-47-45.jpeg",

@@ -85,7 +85,6 @@ const projectCard = (project) => `
   <a class="project-card" data-project="${project.slug}" href="project.html?slug=${project.slug}" aria-label="Open ${project.title}">
     ${createMedia(project)}
     ${projectSoftwareBadges(project)}
-    <span class="project-card-glow"></span>
     <div class="project-card-content">
       <p>${project.kicker}</p>
       <h3>${project.title}</h3>
@@ -122,11 +121,18 @@ const renderSoftware = () => {
 
 const renderHomeProjects = () => {
   const rail = document.querySelector("#homeProjectRail");
-  if (!rail) return;
+  if (!rail || !projects.length) return;
 
-  rail.innerHTML = [...projects, ...projects, ...projects]
-    .map(projectCard)
-    .join("");
+  const cards = projects.map(projectCard).join("");
+  if (!rail.children.length) rail.innerHTML = cards.repeat(2);
+
+  const cycleWidth = rail.children[projects.length]?.offsetLeft - rail.children[0]?.offsetLeft;
+  if (!cycleWidth) return;
+
+  const viewportWidth = rail.parentElement?.clientWidth || window.innerWidth;
+  const gap = parseFloat(window.getComputedStyle(rail).gap) || 0;
+  const copies = Math.max(3, Math.ceil((viewportWidth + gap) / cycleWidth) + 2);
+  if (rail.children.length !== copies * projects.length) rail.innerHTML = cards.repeat(copies);
 };
 
 const renderProjectsGrid = () => {
@@ -545,6 +551,7 @@ const setupAutoScroll = () => {
   ].filter((item) => item.element);
 
   scrollers.forEach(({ element, speed, responsiveBoost = 0, startLabel }) => {
+    const isProjectRail = element.classList.contains("project-rail");
     let lastTime = performance.now();
     let loopPoint = 0;
     let hasSetInitialPosition = false;
@@ -569,7 +576,12 @@ const setupAutoScroll = () => {
     };
 
     const measure = () => {
-      loopPoint = element.scrollWidth / 3;
+      if (isProjectRail) {
+        const cards = element.querySelectorAll(".project-card");
+        loopPoint = (cards[projects.length]?.offsetLeft || 0) - (cards[0]?.offsetLeft || 0);
+      } else {
+        loopPoint = element.scrollWidth / 3;
+      }
       if (!loopPoint) return;
 
       if (!hasSetInitialPosition && centerStartItem()) {
@@ -594,7 +606,13 @@ const setupAutoScroll = () => {
       }
     };
 
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", () => {
+      const preservePosition = isProjectRail && hasSetInitialPosition && loopPoint > 0;
+      const phase = preservePosition ? (element.scrollLeft % loopPoint) / loopPoint : 0;
+      if (isProjectRail) renderHomeProjects();
+      measure();
+      if (preservePosition && loopPoint) element.scrollLeft = loopPoint * (1 + phase);
+    });
     window.requestAnimationFrame(() => {
       measure();
       window.requestAnimationFrame(measure);
