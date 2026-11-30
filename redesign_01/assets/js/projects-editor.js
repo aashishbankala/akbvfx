@@ -18,9 +18,12 @@
   const historyKey = "akbvfx-projects-page-history-v1";
   const originalCustomSlugs = new Set(window.AKBVFX_CUSTOM_PROJECTS.map((item) => item.slug));
   const builtInDefaults = defaults.filter((item) => !originalCustomSlugs.has(item.slug)).map(clone);
-  const defaultSettings = { eyebrow: "Work", main: "Project", accentText: "Breakdowns", color: "#88eea4", size: null, elements: {} };
+  const defaultSettings = {
+    eyebrow: "Work", main: "Project", accentText: "Breakdowns", color: "#88eea4", size: null, elements: {},
+    ...(window.AKBVFX_PUBLISHED_STATE?.settings || {}),
+  };
   const normalizeSettings = (value) => {
-    const input = value && typeof value === "object" ? value : {};
+    const input = value && typeof value === "object" ? value : defaultSettings;
     const size = Number(input.size);
     const elements = {};
     for (const part of ["eyebrow", "bar", "eyebrowText", "heading", "main", "accent"]) {
@@ -1269,6 +1272,26 @@
     return true;
   };
   control("projectsCreateProject").addEventListener("click", createProject);
+  control("projectsExportData").addEventListener("click", () => {
+    let colorLibrary = null;
+    try { colorLibrary = JSON.parse(localStorage.getItem("akbvfx-color-library-v1") || "null"); }
+    catch (error) { /* Saved colors are optional in a site backup. */ }
+    const data = {
+      format: "akbvfx-redesign-state-v1",
+      exportedAt: new Date().toISOString(),
+      ...JSON.parse(snapshot()),
+      colorLibrary,
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "akbvfx-redesign-site-data.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus("Site data exported. Keep this file with your portfolio backup.");
+  });
   control("projectsNewCover").addEventListener("input", (event) => mediaImport?.showCurrent(event.target.value));
   control("projectsNewSection").addEventListener("keydown", (event) => {
     if (event.key !== "Enter" || event.target.tagName === "TEXTAREA") return;

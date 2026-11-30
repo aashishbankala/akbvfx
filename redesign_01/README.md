@@ -2,11 +2,15 @@
 
 This is a static HTML/CSS/JS portfolio for Aashish Kumar Bankala.
 
+The repository's Netlify configuration serves this `redesign_01` directory as the website. The current published project content comes from `assets/js/published-state.js`, generated from the local editor export. Future browser edits must be exported and incorporated into that source file before they appear on the live site.
+
 ## Edit Your Projects
 
 Open `projects.html` and choose **Edit projects**. Click the heading or a card to edit it with a live preview. Ctrl-click cards to add or remove them from the selection. Shift-click a second card to select it and every card between it and the first. Size, radius, and color controls apply to all selected cards. Drag a card to a different grid slot to reorder it; the other cards move aside, and the new order is kept when you save. Choose **Add project** to create another card, then **Save changes**. Open a card's detail page and use **Edit project** to click and edit its visible text, including metadata labels, navigation text, and gallery captions. Undo and redo remain available after saving.
 
 The editing toolbar appears only when this site is opened as a local file or from localhost. Hosted visitors see no edit buttons, and editor scripts do not start on hosted domains.
+
+Before publishing changes made in the browser editor, reload the local Projects page, open **Edit projects**, and click **Export site data**. The downloaded JSON includes custom projects, project details, card order, heading settings, and saved colors. Browser storage does not become part of the published site until that data is incorporated into the source files.
 
 In the Projects editor, click the Work label or its green bar, either heading word, a card title, category, date, software, badge group, or card content to edit that element's size and X/Y position. Drag selected elements to move them with snapping. Use Width and Height for their dimensions. Click a card background to adjust card width, height, and position; drag the background to reorder cards, or Alt-drag it to offset its position within the grid. Reset selected element restores its default size and position.
 

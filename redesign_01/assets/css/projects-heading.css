@@ -10,13 +10,14 @@
   gap: 0.8rem;
   color: var(--projects-accent);
   font-weight: 500;
+  font-size: 22px;
   text-transform: none;
 }
 
 .projects-page .page-hero #projectsHeadingBar {
   display: block;
   width: 4px;
-  height: 24px;
+  height: 25px;
   flex: none;
   border-radius: 999px;
   background: var(--projects-accent);

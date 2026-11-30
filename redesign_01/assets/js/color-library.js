@@ -9,8 +9,11 @@
     return channels && channels.slice(1).every((channel) => Number(channel) <= 255)
       ? `#${channels.slice(1).map((channel) => Number(channel).toString(16).padStart(2, "0")).join("")}` : null;
   };
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (error) { /* Use an in-memory library. */ }
+  let saved = window.AKBVFX_PUBLISHED_STATE?.colorLibrary || {};
+  try {
+    const stored = localStorage.getItem(storageKey);
+    if (stored) saved = JSON.parse(stored);
+  } catch (error) { /* Use an in-memory library. */ }
   if (!saved || typeof saved !== "object") saved = {};
   const colors = Array.isArray(saved.colors) ? [...new Set(saved.colors.map(normalize).filter(Boolean))] : [];
   const removed = new Set(Array.isArray(saved.removed) ? saved.removed.map(normalize).filter(Boolean) : []);

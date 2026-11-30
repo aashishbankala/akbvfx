@@ -244,7 +244,7 @@ window.AKBVFX_PROJECTS.sort(
   (a, b) => projectDisplayOrder.indexOf(a.slug) - projectDisplayOrder.indexOf(b.slug)
 );
 
-// The unpublished portfolio keeps editor changes in this browser until they are exported.
+// Later local editor changes remain in this browser until a new site-data export is published.
 const projectEditStorageKey = "akbvfx-project-edits-v1";
 const projectDefaults = window.AKBVFX_PROJECTS.map((project) => JSON.parse(JSON.stringify(project)));
 const projectText = (value, fallback = "") =>
@@ -405,6 +405,8 @@ const normalizeProjectEdit = (base, edit) => {
 
 const customProjectStorageKey = "akbvfx-custom-projects-v1";
 const projectOrderStorageKey = "akbvfx-project-order-v1";
+const localProjectEditing = window.location?.protocol === "file:"
+  || ["localhost", "127.0.0.1", "[::1]", "::1"].includes(window.location?.hostname);
 const normalizeCustomProject = (input) => {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
   const slug = String(input.slug || "").trim().toLowerCase();
@@ -431,6 +433,31 @@ const normalizeCustomProject = (input) => {
   return { slug, ...normalizeProjectEdit(base, base) };
 };
 
+const publishedState = window.AKBVFX_PUBLISHED_STATE;
+if (publishedState?.format === "akbvfx-redesign-state-v1" && Array.isArray(publishedState.projects)) {
+  const savedProjects = new Map(publishedState.projects.filter((item) => item?.slug).map((item) => [item.slug, item]));
+  for (const base of projectDefaults) {
+    const saved = savedProjects.get(base.slug);
+    if (saved) Object.assign(base, normalizeProjectEdit(base, saved));
+  }
+  for (const item of publishedState.custom || []) {
+    const custom = normalizeCustomProject(item);
+    if (!custom || projectDefaults.some((project) => project.slug === custom.slug)) continue;
+    Object.assign(custom, normalizeProjectEdit(custom, savedProjects.get(custom.slug) || custom));
+    projectDefaults.push(custom);
+  }
+  const defaultsBySlug = new Map(projectDefaults.map((project) => [project.slug, project]));
+  const used = new Set();
+  const ordered = publishedState.projects.flatMap((item) => {
+    const project = defaultsBySlug.get(item?.slug);
+    if (!project || used.has(project.slug)) return [];
+    used.add(project.slug);
+    return [JSON.parse(JSON.stringify(project))];
+  });
+  window.AKBVFX_PROJECTS.splice(0, window.AKBVFX_PROJECTS.length,
+    ...ordered, ...projectDefaults.filter((project) => !used.has(project.slug)).map((project) => JSON.parse(JSON.stringify(project))));
+}
+
 window.AKBVFX_PROJECT_EDIT_STORAGE_KEY = projectEditStorageKey;
 window.AKBVFX_PROJECT_DEFAULTS = projectDefaults;
 window.AKBVFX_isSafeMediaPath = safeProjectMediaPath;
@@ -443,7 +470,7 @@ window.AKBVFX_CUSTOM_PROJECTS = [];
 window.AKBVFX_normalizeCustomProject = normalizeCustomProject;
 
 try {
-  const savedCustom = JSON.parse(localStorage.getItem(customProjectStorageKey) || "[]");
+  const savedCustom = JSON.parse(localProjectEditing ? localStorage.getItem(customProjectStorageKey) || "[]" : "[]");
   if (Array.isArray(savedCustom)) {
     for (const item of savedCustom.slice(0, 100)) {
       const normalized = normalizeCustomProject(item);
@@ -458,6 +485,7 @@ try {
 }
 
 window.AKBVFX_addCustomProject = (input) => {
+  if (!localProjectEditing) return null;
   const normalized = normalizeCustomProject(input);
   if (!normalized || projectDefaults.some((project) => project.slug === normalized.slug)) return null;
   const next = [normalized, ...window.AKBVFX_CUSTOM_PROJECTS];
@@ -474,7 +502,7 @@ window.AKBVFX_addCustomProject = (input) => {
 };
 
 try {
-  const saved = JSON.parse(localStorage.getItem(projectEditStorageKey) || "{}");
+  const saved = JSON.parse(localProjectEditing ? localStorage.getItem(projectEditStorageKey) || "{}" : "{}");
   if (saved && typeof saved === "object" && !Array.isArray(saved)) {
     for (const project of window.AKBVFX_PROJECTS) {
       if (!Object.hasOwn(saved, project.slug)) continue;
@@ -489,7 +517,7 @@ try {
 }
 
 try {
-  const savedOrder = JSON.parse(localStorage.getItem(projectOrderStorageKey) || "[]");
+  const savedOrder = JSON.parse(localProjectEditing ? localStorage.getItem(projectOrderStorageKey) || "[]" : "[]");
   if (Array.isArray(savedOrder)) {
     const positions = new Map(savedOrder.map((slug, index) => [slug, index]));
     window.AKBVFX_PROJECTS.sort((a, b) => {
