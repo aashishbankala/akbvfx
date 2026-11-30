@@ -1,0 +1,298 @@
+body.project-editing .projects-page [data-projects-heading],
+body.project-editing .projects-page .project-card {
+  cursor: pointer;
+}
+
+body.project-editing .projects-page [data-project-element] {
+  cursor: grab;
+  user-select: none;
+}
+
+body.project-editing .projects-page [data-project-element]:hover,
+body.project-editing .projects-page [data-project-element][data-project-element-selected] {
+  outline: 2px solid rgba(136, 238, 164, 0.85);
+  outline-offset: 4px;
+}
+
+.projects-element-controls {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid rgba(136, 238, 164, 0.36);
+  border-radius: 12px;
+  background: rgba(17, 41, 26, 0.55);
+}
+
+.projects-element-controls[hidden],
+.projects-element-controls label[hidden] {
+  display: none;
+}
+
+.projects-element-controls h3 {
+  margin: 0;
+}
+
+.projects-element-controls label {
+  display: grid;
+  gap: 0.35rem;
+  color: #d9f4dc;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.projects-element-controls input[type="range"] {
+  width: 100%;
+  accent-color: #88eea4;
+}
+
+body.project-editing .projects-page .project-card {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body.projects-reordering .projects-page .project-card,
+body.projects-reordering .project-card-drag-preview {
+  cursor: grabbing;
+}
+
+body.project-editing .project-grid .project-card.is-reordering {
+  opacity: 0.22;
+}
+
+body.project-editing .project-grid .project-card.is-cropping {
+  cursor: move;
+  z-index: 10;
+  overflow: visible;
+  outline: 2px solid #88eea4;
+  outline-offset: 5px;
+  touch-action: none;
+}
+
+body.project-editing .project-card.is-cropping::after {
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.project-cover-crop-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+body.project-editing .project-card.is-cropping .project-media {
+  transition: none;
+}
+
+.project-cover-crop-ghost {
+  position: absolute;
+  z-index: 0;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  opacity: 0.28;
+  filter: saturate(0.85) brightness(0.8);
+  pointer-events: none;
+}
+
+.project-cover-compare-media {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  filter: saturate(0.92) contrast(1.06) brightness(0.84);
+  pointer-events: none;
+}
+
+.project-card.is-cropping .project-card-content,
+.project-card.is-cropping .project-software-badges {
+  z-index: 4;
+}
+
+.project-cover-crop-tip {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(4, 13, 8, 0.82);
+  color: #f4f7f3;
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.project-cover-crop-handle {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 5;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid #f4f7f3;
+  border-radius: 9px;
+  background: rgba(4, 13, 8, 0.9);
+  color: #f4f7f3;
+  cursor: nwse-resize;
+}
+
+.project-cover-crop-handle::after {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+}
+
+.projects-cover-crop {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid rgba(136, 238, 164, 0.45);
+  border-radius: 12px;
+  background: rgba(17, 41, 26, 0.65);
+}
+
+.projects-cover-crop h3,
+.projects-cover-crop p {
+  margin: 0;
+}
+
+.projects-cover-crop p {
+  color: #c6d0c9;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.projects-cover-crop label {
+  display: grid;
+  gap: 0.35rem;
+  color: #d9f4dc;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.projects-cover-crop input[type="range"] {
+  width: 100%;
+  accent-color: #88eea4;
+}
+
+.projects-cover-crop #projectsCropCompare:active,
+.projects-cover-crop #projectsCropCompare[aria-pressed="true"] {
+  background: #88eea4;
+  color: #07130b;
+}
+
+.projects-cover-crop-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.project-card-drag-preview {
+  position: fixed;
+  z-index: 250;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  pointer-events: none;
+  opacity: 0.94;
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.75), 0 0 0 2px #88eea4;
+  will-change: transform;
+}
+
+body.project-editing .site-shell {
+  padding-right: 0;
+}
+
+body.project-editing .projects-page {
+  padding-right: min(420px, 38vw);
+}
+
+body.project-editing .projects-page [data-projects-heading]:hover,
+body.project-editing .projects-page .project-card:hover {
+  outline: 2px dashed rgba(117, 245, 156, 0.7);
+  outline-offset: 5px;
+}
+
+body.project-editing .projects-page [data-projects-selected] {
+  outline: 2px solid #75f59c;
+  outline-offset: 6px;
+}
+
+.project-visual-controls label[hidden],
+.project-visual-media-library[hidden],
+.projects-editor-detail-link[hidden] {
+  display: none;
+}
+
+.projects-editor-new {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(183, 221, 185, 0.25);
+}
+
+.projects-editor-new h3 {
+  margin: 0;
+}
+
+.projects-editor-new .project-editor-fields {
+  margin: 0;
+}
+
+.projects-editor-detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(183, 221, 185, 0.35);
+  border-radius: 10px;
+  background: #15231a;
+  color: #f4f7f3;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projects-editor-detail-link:hover,
+.projects-editor-detail-link:focus-visible {
+  border-color: #75f59c;
+  background: #1c3424;
+}
+
+.projects-editor-new[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body.project-editing .projects-page {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-edit-toolbar {
+    left: 1rem;
+    right: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .project-edit-toolbar button {
+    min-height: 42px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}

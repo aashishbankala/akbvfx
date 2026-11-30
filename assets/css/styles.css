@@ -2413,7 +2413,33 @@ body.has-art-lightbox {
 
 @media (max-width: 680px) {
   .hero-content {
+    padding-top: 2rem;
+    padding-bottom: 0.25rem;
     padding-inline: 1rem;
+  }
+
+  .project-section {
+    margin-top: 1.5rem;
+  }
+
+  .hero-actions .button {
+    min-height: 38px;
+    font-size: 0.95rem;
+  }
+
+  .hero-actions .button-deep-green {
+    min-width: 164px;
+    padding-inline: 0.9rem;
+  }
+
+  .hero-actions .sound-toggle {
+    width: 38px;
+    padding: 0;
+  }
+
+  .hero-actions .sound-toggle img {
+    width: 20px;
+    height: 20px;
   }
 
   .topbar {
@@ -2474,11 +2500,12 @@ body.has-art-lightbox {
 
   .project-section {
     padding-top: 1.5rem;
-    padding-bottom: 2.4rem;
+    padding-bottom: 1.25rem;
   }
 
   .software-section {
-    padding-top: 3rem;
+    padding-top: 2rem;
+    padding-bottom: 3.25rem;
   }
 
   .section-heading h2,
@@ -2494,8 +2521,13 @@ body.has-art-lightbox {
     white-space: normal;
   }
 
+  .contact-band h2 {
+    font-size: clamp(1.35rem, 4.2vw, 1.6rem);
+  }
+
   .contact-band {
     width: min(calc(100% - 28px), var(--content-max));
+    margin-bottom: 1.25rem;
     padding: 2rem 1.35rem 2.2rem;
   }
 
@@ -2520,8 +2552,31 @@ body.has-art-lightbox {
     height: auto;
   }
 
+  .project-card[data-project="showreel-2026"] .project-card-meta span:nth-child(2) {
+    display: none;
+  }
+
+  .project-rail .project-card {
+    width: min(72vw, 340px);
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .project-rail .project-card-content p {
+    display: none;
+  }
+
+  .project-rail .project-card-content h3 {
+    font-size: clamp(1.05rem, 3.4vw, 1.2rem);
+  }
+
+  .project-rail .project-card-meta span {
+    padding: 0.3rem 0.48rem;
+    font-size: 0.62rem;
+  }
+
   .project-grid .project-card {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 2;
   }
 
   .rail-arrow {
@@ -2599,7 +2654,7 @@ body.has-art-lightbox {
   }
 
   .contact-band h2 {
-    font-size: clamp(1.35rem, 5.8vw, 1.65rem);
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
     line-height: 1.15;
   }
 
@@ -2625,10 +2680,15 @@ body.has-art-lightbox {
     aspect-ratio: 1 / 1;
   }
 
+  .project-rail .project-card {
+    width: min(68vw, 260px);
+    aspect-ratio: 4 / 3;
+  }
+
   .project-grid .project-card {
-    width: min(72vw, 300px);
-    justify-self: center;
-    aspect-ratio: 1 / 1;
+    width: 100%;
+    justify-self: stretch;
+    aspect-ratio: 3 / 2;
   }
 
   .project-software-badges {
@@ -2671,6 +2731,15 @@ body.has-art-lightbox {
   .project-card-meta span {
     padding: 0.3rem 0.45rem;
     font-size: clamp(0.59rem, 2.5vw, 0.68rem);
+  }
+
+  .project-rail .project-card-content h3 {
+    font-size: clamp(0.88rem, 3.6vw, 1.04rem);
+  }
+
+  .project-rail .project-card-meta span {
+    padding: 0.24rem 0.38rem;
+    font-size: clamp(0.53rem, 2.15vw, 0.6rem);
   }
 }
 

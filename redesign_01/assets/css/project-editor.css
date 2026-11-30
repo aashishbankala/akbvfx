@@ -1,0 +1,566 @@
+.project-edit-toolbar {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-edit-toolbar[hidden] {
+  display: none !important;
+}
+
+.project-edit-open,
+.project-edit-history {
+  min-height: 48px;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid rgba(117, 245, 156, 0.5);
+  border-radius: 999px;
+  background: #173a26;
+  color: #f4f7f3;
+  font: 700 0.9rem "Montserrat", sans-serif;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.project-edit-history {
+  background: #101c14;
+}
+
+.project-edit-history:hover:not(:disabled),
+.project-edit-history:focus-visible {
+  border-color: #75f59c;
+  background: #1c3424;
+  outline-color: #75f59c;
+}
+
+.project-edit-history:disabled,
+.project-editor button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.project-edit-open:hover,
+.project-edit-open:focus-visible {
+  background: #245b39;
+  outline: 2px solid #75f59c;
+  outline-offset: 3px;
+}
+
+.project-edit-open[hidden],
+.project-editor [hidden] {
+  display: none !important;
+}
+
+.project-editor {
+  width: min(920px, calc(100vw - 28px));
+  max-height: min(92dvh, 1100px);
+  padding: 0;
+  border: 1px solid rgba(117, 245, 156, 0.4);
+  border-radius: 22px;
+  background: #0b130e;
+  color: #f4f7f3;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72);
+  font-family: "Montserrat", sans-serif;
+}
+
+.project-editor::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.project-editor form {
+  max-height: min(92dvh, 1100px);
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.project-editor-header,
+.project-editor-gallery-heading,
+.project-editor-media-actions,
+.project-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-editor-header {
+  margin-bottom: 1.5rem;
+}
+
+.project-editor-kicker {
+  margin: 0 0 0.35rem;
+  color: #75f59c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.project-editor h2,
+.project-editor h3,
+.project-editor p {
+  margin-top: 0;
+}
+
+.project-editor h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.project-editor h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.1rem;
+}
+
+.project-editor button,
+.project-editor-import {
+  min-height: 40px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(183, 221, 185, 0.35);
+  border-radius: 10px;
+  background: #15231a;
+  color: #f4f7f3;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.project-editor button:hover,
+.project-editor button:focus-visible,
+.project-editor-import:hover {
+  border-color: #75f59c;
+  outline-color: #75f59c;
+}
+
+.project-editor .project-editor-close {
+  width: 40px;
+  padding: 0;
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.project-editor-fields,
+.project-editor-media-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.project-editor-fields label,
+.project-editor-media-fields label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  color: #b7ddb9;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.project-editor .project-editor-full {
+  grid-column: 1 / -1;
+}
+
+.project-editor input,
+.project-editor textarea,
+.project-editor select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(183, 221, 185, 0.3);
+  border-radius: 10px;
+  background: #09100c;
+  color: #f4f7f3;
+  font: 400 0.9rem "Montserrat", sans-serif;
+}
+
+.project-editor input:focus,
+.project-editor textarea:focus,
+.project-editor select:focus {
+  outline: 2px solid #75f59c;
+  outline-offset: 1px;
+}
+
+.project-editor textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.project-editor-gallery {
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(183, 221, 185, 0.2);
+}
+
+.project-editor-gallery-heading {
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.project-editor-gallery-heading p,
+.project-editor-note {
+  margin-bottom: 0;
+  color: #aebfb0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.project-editor-media-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.project-editor-media-row {
+  padding: 1rem;
+  border: 1px solid rgba(183, 221, 185, 0.22);
+  border-radius: 14px;
+  background: #101c14;
+}
+
+.project-editor-media-actions {
+  justify-content: flex-end;
+  margin-top: 0.8rem;
+}
+
+.project-editor-media-actions button {
+  min-height: 34px;
+  padding: 0.35rem 0.65rem;
+}
+
+.project-editor-status {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  color: #75f59c;
+  font-size: 0.82rem;
+}
+
+.project-editor-status.is-error {
+  color: #ff9b92;
+}
+
+.project-editor-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+
+.project-editor .project-editor-save {
+  border-color: #75f59c;
+  background: #307647;
+}
+
+.project-editor-import {
+  display: inline-flex;
+  align-items: center;
+}
+
+.project-editor-import:focus-within {
+  outline: 2px solid #75f59c;
+  outline-offset: 2px;
+}
+
+.project-editor-import input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.project-editor-note {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 680px) {
+  .project-editor-fields,
+  .project-editor-media-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .project-editor-gallery-heading {
+    flex-direction: column;
+  }
+}
+
+/* The editor stays beside the live project preview. */
+.project-editor {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 200;
+  width: min(420px, 38vw);
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.project-editor[hidden],
+.project-editor [hidden] {
+  display: none !important;
+}
+
+.project-editor form {
+  max-height: 100%;
+  height: 100%;
+}
+
+body.project-editing .site-shell {
+  padding-right: min(420px, 38vw);
+}
+
+body.project-editing .project-edit-toolbar {
+  display: none;
+}
+
+.project-visual-inspector {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(117, 245, 156, 0.3);
+  border-radius: 16px;
+  background: #101e15;
+}
+
+.project-visual-inspector h3 {
+  margin: 0;
+}
+
+.project-visual-hint {
+  margin: 0;
+  color: #aebfb0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.project-text-box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-visual-controls,
+.project-visual-page-controls {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.project-visual-position {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.project-visual-page-controls {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(183, 221, 185, 0.2);
+}
+
+.project-visual-inspector label {
+  display: grid;
+  gap: 0.35rem;
+  color: #b7ddb9;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.project-visual-inspector input[type="color"] {
+  height: 44px;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+.project-visual-inspector input[type="range"] {
+  padding: 0;
+  accent-color: #75f59c;
+}
+
+.project-visual-media-library {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.project-editor .project-visual-media-library button {
+  min-width: 0;
+  min-height: 90px;
+  height: auto;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.project-visual-media-library img,
+.project-visual-media-library video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-visual-media-library span {
+  display: block;
+  padding: 0.3rem;
+  overflow: hidden;
+  color: #d9f4dc;
+  font-size: 0.66rem;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.project-media-import {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(183, 221, 185, 0.25);
+}
+
+.project-media-import h3,
+.project-media-import p {
+  margin: 0;
+}
+
+.project-media-import p {
+  color: #aebfb0;
+  font-size: 0.8rem;
+}
+
+.project-media-import code {
+  display: block;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid rgba(183, 221, 185, 0.25);
+  border-radius: 9px;
+  color: #e3f4e3;
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.project-media-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: start;
+}
+
+.project-media-dropzone {
+  padding: 1.15rem 0.7rem;
+  border: 2px dashed rgba(136, 238, 164, 0.45);
+  border-radius: 10px;
+  color: #d9f4dc;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.project-media-dropzone.is-dragover {
+  border-color: #88eea4;
+  background: rgba(136, 238, 164, 0.12);
+}
+
+.project-media-import [data-media-import-status].is-error {
+  color: #ffc1b8;
+}
+
+.project-editor-advanced {
+  border-top: 1px solid rgba(183, 221, 185, 0.25);
+  padding-top: 1rem;
+}
+
+.project-editor-advanced summary {
+  margin-bottom: 1rem;
+  color: #f4f7f3;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.project-editing .detail-page [data-edit-field],
+body.project-editing .detail-page [data-edit-media] {
+  cursor: grab;
+  user-select: none;
+}
+
+body.project-editing .detail-page [data-edit-field]:active,
+body.project-editing .detail-page [data-edit-media]:active {
+  cursor: grabbing;
+}
+
+body.project-editing .detail-page [data-edit-field]:hover,
+body.project-editing .detail-page [data-edit-media]:hover {
+  outline: 2px dashed rgba(117, 245, 156, 0.7);
+  outline-offset: 5px;
+}
+
+body.project-editing .detail-page [data-editor-selected] {
+  outline: 2px solid #75f59c;
+  outline-offset: 6px;
+}
+
+body.project-editing .detail-meta-grid strong[data-edit-field]:empty {
+  min-width: 8rem;
+  min-height: 1.3em;
+}
+
+body.project-editing .detail-meta-grid strong[data-edit-field]:empty::after,
+body.project-editing .detail-free-text:empty::after {
+  content: "Click to add text";
+  color: #8da296;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.project-snap-guide {
+  position: fixed;
+  z-index: 190;
+  pointer-events: none;
+  background: #88eea4;
+  box-shadow: 0 0 10px rgba(136, 238, 164, 0.55);
+}
+
+.project-snap-guide[hidden] {
+  display: none;
+}
+
+.project-snap-guide-x {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.project-snap-guide-y {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.project-snap-guide[data-kind="grid"] {
+  opacity: 0.45;
+}
+
+@media (max-width: 900px) {
+  .project-editor {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: min(52dvh, 560px);
+    border-top: 1px solid rgba(117, 245, 156, 0.4);
+    border-left: 0;
+  }
+
+  body.project-editing .site-shell {
+    padding-right: 0;
+    padding-bottom: min(52dvh, 560px);
+  }
+}

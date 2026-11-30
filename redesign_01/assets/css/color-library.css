@@ -1,0 +1,50 @@
+.editor-color-library {
+  min-width: 0;
+  margin-top: -0.35rem;
+  padding: 0.45rem 0.55rem 0.65rem;
+  border: 1px solid rgba(183, 221, 185, 0.22);
+  border-radius: 10px;
+  background: rgba(8, 17, 11, 0.6);
+}
+
+.editor-color-library-caption {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #b7c7ba;
+  font-size: 0.72rem;
+}
+
+.editor-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-editor .editor-color-swatch {
+  display: block;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: var(--swatch-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+.project-editor .editor-color-swatch[aria-pressed="true"] {
+  outline: 2px solid #f4f7f3;
+  outline-offset: 2px;
+}
+
+.project-editor .editor-color-swatch:focus-visible {
+  outline: 2px solid #88eea4;
+  outline-offset: 3px;
+}
+
+.project-visual-controls[hidden] .editor-color-library,
+.project-visual-inspector[hidden] .editor-color-library {
+  display: none;
+}

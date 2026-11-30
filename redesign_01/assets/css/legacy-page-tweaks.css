@@ -1,0 +1,49 @@
+/* Preserve the original About and Artwork layouts with focused typography updates. */
+.about-page {
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+.about-page .about-hero h1 {
+  color: #f4f7f3;
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.6rem, 3.8vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+
+.artwork-page .page-hero .eyebrow {
+  color: #88eea4;
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.artwork-page .page-hero h1 {
+  color: #f4f7f3;
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-transform: none;
+}
+
+.artwork-page .page-hero h1 span {
+  color: #88eea4;
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+
+.site-footer .footer-main {
+  border-color: rgba(183, 221, 185, 0.22);
+}
+
+.site-footer .footer-main h2 {
+  color: #f4f7f3;
+  letter-spacing: -0.045em;
+}
+
+.site-footer .footer-mark-green {
+  color: var(--green);
+}

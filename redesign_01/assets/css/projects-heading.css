@@ -1,0 +1,50 @@
+/* Projects page heading only. Card, navigation, and footer styles stay original. */
+.projects-page .page-hero {
+  --projects-accent: #88eea4;
+  padding-bottom: clamp(2.5rem, 3vw, 3rem);
+}
+
+.projects-page .page-hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--projects-accent);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.projects-page .page-hero #projectsHeadingBar {
+  display: block;
+  width: 4px;
+  height: 24px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--projects-accent);
+}
+
+.projects-page .page-hero #projectsHeadingEyebrowText {
+  display: inline-block;
+}
+
+.projects-page .page-hero h1 {
+  color: #f4f7f3;
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  text-transform: none;
+}
+
+.projects-page .page-hero #projectsHeadingMain {
+  display: inline-block;
+  color: #f4f7f3;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.projects-page .page-hero #projectsHeadingAccent {
+  display: inline-block;
+  color: var(--projects-accent);
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+}
