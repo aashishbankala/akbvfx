@@ -719,6 +719,8 @@ const setupAutoScroll = () => {
     let nudgeUntil = 0;
     let canScroll = false;
     let isVisible = false;
+    let isTouching = false;
+    let resumeAt = 0;
 
     const currentSpeed = () => speed + Math.min(window.innerWidth, 2200) * responsiveBoost;
 
@@ -769,15 +771,25 @@ const setupAutoScroll = () => {
       }
     };
 
-    // On narrow screens the project rail is moved by the visitor, not the
-    // marquee animation. Recenter its repeated cards after a swipe so either
-    // direction can be browsed indefinitely.
+    // Let touch take over the moving rail, then resume its automatic drift
+    // after the swipe has had time to settle.
     if (isProjectRail) {
       let settleTimer;
+      element.addEventListener("touchstart", () => {
+        isTouching = true;
+        window.clearTimeout(settleTimer);
+      }, { passive: true });
+      const finishTouch = () => {
+        isTouching = false;
+        resumeAt = performance.now() + 3200;
+      };
+      element.addEventListener("touchend", finishTouch, { passive: true });
+      element.addEventListener("touchcancel", finishTouch, { passive: true });
       element.addEventListener("scroll", () => {
-        if (window.innerWidth > 900 || !loopPoint) return;
+        if (window.innerWidth > 900 || !loopPoint || (!isTouching && performance.now() >= resumeAt)) return;
         window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(() => {
+          if (isTouching) return;
           const position = element.scrollLeft;
           if (position < loopPoint * 0.5) element.scrollLeft = position + loopPoint;
           else if (position > loopPoint * 2.5) element.scrollLeft = position - loopPoint;
@@ -813,7 +825,7 @@ const setupAutoScroll = () => {
       const delta = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (isVisible && canScroll && !document.hidden && !(isProjectRail && window.innerWidth <= 900)) {
+      if (isVisible && canScroll && !document.hidden && !isTouching && now >= resumeAt) {
         const boost = now < nudgeUntil ? nudgeSpeed : 0;
         element.scrollLeft += (currentSpeed() + boost) * delta;
         normalize();

@@ -1243,6 +1243,13 @@
     let slug = rootSlug;
     let suffix = 2;
     while (defaults.some((item) => item.slug === slug)) slug = `${rootSlug}-${suffix++}`;
+    // Reuse the selected card's current design (or the first card's design)
+    // without carrying over its media crop or project-specific text boxes.
+    const designSource = selectedProject() || projects[0] || defaults[0];
+    const inheritedVisuals = clone(designSource?.visuals || {});
+    delete inheritedVisuals.coverCrop;
+    delete inheritedVisuals.previousCoverCrop;
+    delete inheritedVisuals.extraText;
     const custom = window.AKBVFX_normalizeCustomProject({
       slug,
       title,
@@ -1252,6 +1259,7 @@
       coverType: control("projectsNewCoverType").value,
       cover,
       description: control("projectsNewDescription").value.trim(),
+      visuals: inheritedVisuals,
     });
     if (!custom) {
       setStatus("Could not create this project. Try a different title.", true);
