@@ -198,17 +198,18 @@ const setupCardVideoPlayback = () => {
         updatePlayback(target);
       });
     },
-    { rootMargin: "500px 800px" }
+    { rootMargin: "180px 240px" }
   );
 
   const observeVideos = () => {
-    document.querySelectorAll(".project-card video").forEach((video) => observer.observe(video));
+    document.querySelectorAll(".project-card video, .gallery-item video").forEach((video) => observer.observe(video));
   };
 
   observeVideos();
   const rail = document.querySelector("#homeProjectRail");
   const grid = document.querySelector("#projectsGrid");
-  for (const container of [rail, grid].filter(Boolean)) {
+  const detail = document.querySelector("#projectDetail");
+  for (const container of [rail, grid, detail].filter(Boolean)) {
     new MutationObserver(() => {
       visibleVideos.forEach((video) => {
         if (!video.isConnected) {
@@ -383,7 +384,7 @@ const renderGalleryItem = (item, showCaption = true, index = 0) => {
   if (item.type === "video") {
     return `
       <figure class="gallery-item${layoutClass}" data-edit-media="gallery" data-media-index="${index}">
-        <video src="${src}" aria-label="${mediaLabel}" autoplay muted loop controls playsinline preload="auto"></video>
+        <video src="${src}" aria-label="${mediaLabel}" muted loop controls playsinline preload="metadata"></video>
         ${figcaption}
       </figure>
     `;
@@ -392,7 +393,7 @@ const renderGalleryItem = (item, showCaption = true, index = 0) => {
   if (item.type === "pdf") {
     return `
       <figure class="gallery-item gallery-pdf${layoutClass}" data-edit-media="gallery" data-media-index="${index}">
-        <iframe src="${src}" title="${mediaLabel}"></iframe>
+        <iframe src="${src}" title="${mediaLabel}" loading="lazy"></iframe>
         ${figcaption}
       </figure>
     `;
@@ -401,7 +402,7 @@ const renderGalleryItem = (item, showCaption = true, index = 0) => {
   return `
     <figure class="gallery-item${layoutClass}" data-edit-media="gallery" data-media-index="${index}">
       <a class="gallery-image-link" href="${src}" target="_blank" rel="noreferrer" aria-label="Open ${mediaLabel}">
-        <img src="${src}" alt="${mediaLabel}" loading="eager" />
+        <img src="${src}" alt="${mediaLabel}" loading="lazy" decoding="async" />
       </a>
       ${figcaption}
     </figure>
@@ -930,31 +931,14 @@ const setupParticleField = () => {
   window.requestAnimationFrame(draw);
 };
 
-const setupLogoLoader = () => {
-  const loader = document.createElement("div");
-  loader.className = "logo-loader";
-  loader.setAttribute("aria-hidden", "true");
-  loader.innerHTML = `<img src="assets/images/logo-png.png" alt="" />`;
-  document.body.appendChild(loader);
-
-  window.setTimeout(() => {
-    loader.classList.add("is-leaving");
-  }, 650);
-
-  window.setTimeout(() => {
-    loader.remove();
-  }, 1150);
-};
-
-setupLogoLoader();
 renderSoftware();
 renderHomeProjects();
 renderProjectsGrid();
+renderProjectDetail();
 setupCardVideoPlayback();
 setupHeroVideoPlayback();
 renderArtworkGrid();
 setupArtworkLightbox();
-renderProjectDetail();
 setupVideoControls();
 setupDemoReelFullscreen();
 setupReveal();
