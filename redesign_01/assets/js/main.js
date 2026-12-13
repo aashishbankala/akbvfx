@@ -769,6 +769,22 @@ const setupAutoScroll = () => {
       }
     };
 
+    // On narrow screens the project rail is moved by the visitor, not the
+    // marquee animation. Recenter its repeated cards after a swipe so either
+    // direction can be browsed indefinitely.
+    if (isProjectRail) {
+      let settleTimer;
+      element.addEventListener("scroll", () => {
+        if (window.innerWidth > 900 || !loopPoint) return;
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          const position = element.scrollLeft;
+          if (position < loopPoint * 0.5) element.scrollLeft = position + loopPoint;
+          else if (position > loopPoint * 2.5) element.scrollLeft = position - loopPoint;
+        }, 160);
+      }, { passive: true });
+    }
+
     window.addEventListener("resize", () => {
       const preservePosition = isProjectRail && hasSetInitialPosition && loopPoint > 0;
       const phase = preservePosition ? (element.scrollLeft % loopPoint) / loopPoint : 0;
@@ -797,7 +813,7 @@ const setupAutoScroll = () => {
       const delta = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (isVisible && canScroll && !document.hidden) {
+      if (isVisible && canScroll && !document.hidden && !(isProjectRail && window.innerWidth <= 900)) {
         const boost = now < nudgeUntil ? nudgeSpeed : 0;
         element.scrollLeft += (currentSpeed() + boost) * delta;
         normalize();
