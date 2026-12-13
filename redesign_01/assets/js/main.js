@@ -142,14 +142,9 @@ const renderSoftware = () => {
   const track = document.querySelector("#softwareTrack");
   if (!track) return;
 
-  const chips = [
-    ...software,
-    ...software,
-    ...software,
-    ...software,
-    ...software,
-    ...software,
-  ]
+  // Two identical, viewport-wide cycles make the CSS animation seamless.
+  // Each cycle contains enough chips to cover even the widest layout.
+  const chips = [...software, ...software, ...software]
     .map(
       (item) => `
         <span class="software-chip ${item.tone === "mono" ? "is-mono" : ""}" title="${item.name}" aria-label="${item.name}">
@@ -158,7 +153,7 @@ const renderSoftware = () => {
       `
     )
     .join("");
-  track.innerHTML = chips;
+  track.innerHTML = `<div class="software-cycle">${chips}</div><div class="software-cycle" aria-hidden="true">${chips}</div>`;
 };
 
 const renderHomeProjects = () => {
@@ -698,19 +693,13 @@ const setupProjectRailControls = () => {
 const setupAutoScroll = () => {
   const scrollers = [
     {
-      element: document.querySelector(".software-marquee"),
-      speed: 46,
-      responsiveBoost: 0.012,
-      startLabel: "Houdini",
-    },
-    {
       element: document.querySelector(".project-rail"),
       speed: 78,
       responsiveBoost: 0.04,
     },
   ].filter((item) => item.element);
 
-  scrollers.forEach(({ element, speed, responsiveBoost = 0, startLabel }) => {
+  scrollers.forEach(({ element, speed, responsiveBoost = 0 }) => {
     const isProjectRail = element.classList.contains("project-rail");
     let lastTime = performance.now();
     let loopPoint = 0;
@@ -724,21 +713,6 @@ const setupAutoScroll = () => {
 
     const currentSpeed = () => speed + Math.min(window.innerWidth, 2200) * responsiveBoost;
 
-    const centerStartItem = () => {
-      if (!startLabel) return false;
-
-      const targets = Array.from(element.querySelectorAll(".software-chip")).filter(
-        (item) => item.getAttribute("aria-label") === startLabel
-      );
-      const target =
-        targets.find((item) => item.offsetLeft >= loopPoint && item.offsetLeft < loopPoint * 2) ||
-        targets[Math.floor(targets.length / 2)];
-      if (!target) return false;
-
-      element.scrollLeft = target.offsetLeft - (element.clientWidth - target.offsetWidth) / 2;
-      return true;
-    };
-
     const measure = () => {
       if (isProjectRail) {
         const cards = element.querySelectorAll(".project-card");
@@ -748,11 +722,6 @@ const setupAutoScroll = () => {
       }
       canScroll = loopPoint > 0 && element.scrollWidth > element.clientWidth;
       if (!canScroll) return;
-
-      if (!hasSetInitialPosition && centerStartItem()) {
-        hasSetInitialPosition = true;
-        return;
-      }
 
       if (element.scrollLeft < 1) {
         element.scrollLeft = loopPoint;

@@ -760,8 +760,29 @@ svg {
 .software-track {
   display: flex;
   width: max-content;
+  gap: 0;
+  padding: 0;
+  animation: software-loop 70s linear infinite;
+  will-change: transform;
+}
+
+.software-cycle {
+  display: flex;
+  width: max-content;
+  flex: 0 0 auto;
   gap: 0.7rem;
-  padding: 1rem 0;
+  padding: 1rem 0.7rem 1rem 0;
+}
+
+@keyframes software-loop {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .software-track {
+    animation-duration: 90s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 .software-chip {
@@ -2825,9 +2846,9 @@ body.has-art-lightbox {
     line-height: 1.15;
   }
 
-  .software-track {
+  .software-cycle {
     gap: 0.5rem;
-    padding: 0.65rem 0;
+    padding: 0.65rem 0.5rem 0.65rem 0;
   }
 
   .software-chip {
