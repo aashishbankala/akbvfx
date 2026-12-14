@@ -40,7 +40,9 @@
     localLink.href = `${editorOrigin}/${page}${location.search}`;
     if (!localEditor) {
       localLink.hidden = false;
-      showStatus("Run start-editor.cmd, then open this page through the local editor to import dropped files or pasted full paths.");
+      dropzone.textContent = "Open the local editor above, then drop your media file there.";
+      control("pick-file").textContent = "Open local editor to choose a file";
+      showStatus("This file page cannot copy uploads. Use the local editor link above; run start-editor.cmd first if it is not available.");
     } else {
       fetch("/api/editor/info").then((response) => response.json()).then((info) => {
         siteDirectory = info.siteDirectory;
@@ -71,7 +73,10 @@
     const importSourcePath = (sourcePath, apply = onImported) => importRequest("/api/editor/import-path", {
       headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sourcePath }),
     }, apply);
-    control("pick-file").addEventListener("click", () => fileInput.click());
+    control("pick-file").addEventListener("click", () => {
+      if (!localEditor) return localLink.click();
+      fileInput.click();
+    });
     fileInput.addEventListener("change", () => {
       importFile(fileInput.files?.[0]);
       fileInput.value = "";
@@ -98,6 +103,11 @@
       if (!event.dataTransfer?.files?.length) return;
       event.preventDefault();
       dropzone.classList.remove("is-dragover");
+      if (!localEditor) {
+        showStatus("Drop the file again in the local editor tab that just opened.", true);
+        localLink.click();
+        return;
+      }
       importFile(event.dataTransfer.files[0]);
     });
     control("copy-path").addEventListener("click", async () => {
