@@ -26,6 +26,8 @@
     const input = value && typeof value === "object" ? value : defaultSettings;
     const size = Number(input.size);
     const elements = {};
+    const dimension = (value, fallback) => Number.isFinite(Number(value))
+      ? Math.max(0, Number(value)) : fallback;
     for (const part of ["eyebrow", "bar", "eyebrowText", "heading", "main", "accent"]) {
       const item = input.elements?.[part];
       if (!item || typeof item !== "object") continue;
@@ -35,8 +37,8 @@
         x: bounded(item.x, 0, -500, 500),
         y: bounded(item.y, 0, -500, 500),
         ...(item.size != null ? { size: bounded(item.size, 48, 10, 128) } : {}),
-        ...(item.width != null ? { width: bounded(item.width, 500, part === "bar" ? 1 : 20, 1200) } : {}),
-        ...(item.height != null ? { height: bounded(item.height, 80, part === "bar" ? 1 : 20, 1000) } : {}),
+        ...(item.width != null ? { width: dimension(item.width, 500) } : {}),
+        ...(item.height != null ? { height: dimension(item.height, 80) } : {}),
       };
     }
     return {
@@ -328,10 +330,11 @@
     control("projectsElementSizeOutput").textContent = `${part === "badges" ? setting.size ?? 54 : size}px`;
     const card = part === "card";
     control("projectsElementWidthUnit").textContent = card ? "%" : "px";
-    control("projectsElementWidth").min = card ? 40 : part === "bar" ? 1 : 20;
-    control("projectsElementWidth").max = card ? 100 : 1200;
+    control("projectsElementWidth").removeAttribute("min");
+    control("projectsElementWidth").removeAttribute("max");
     control("projectsElementWidth").value = setting.width ?? (card ? 100 : Math.round(detailElement.getBoundingClientRect().width));
-    control("projectsElementHeight").min = part === "bar" ? 1 : 20;
+    control("projectsElementHeight").removeAttribute("min");
+    control("projectsElementHeight").removeAttribute("max");
     control("projectsElementHeight").value = setting.height ?? Math.round(detailElement.getBoundingClientRect().height);
     control("projectsElementX").value = setting.x || 0;
     control("projectsElementY").value = setting.y || 0;
@@ -1026,8 +1029,8 @@
       const value = Number(event.target.value);
       if (!Number.isFinite(value)) return;
       const part = elementSelection.part;
-      const min = key === "size" ? 10 : key === "width" ? (part === "card" ? 40 : part === "bar" ? 1 : 20) : key === "height" ? (part === "bar" ? 1 : 20) : -500;
-      const max = key === "size" ? 128 : key === "width" ? (part === "card" ? 100 : 1200) : key === "height" ? 1000 : 500;
+      const min = key === "size" ? 10 : key === "width" || key === "height" ? 0 : -500;
+      const max = key === "size" ? 128 : key === "width" || key === "height" ? Infinity : 500;
       recordHistory(`element:${elementSelection.scope}:${elementSelection.slug || "heading"}:${part}:${key}`);
       const bounded = Math.max(min, Math.min(max, value));
       if (elementSelection.scope === "card" && part === "card" && isMultiSelection()) {

@@ -267,6 +267,10 @@ const projectNumber = (value, fallback, min, max) => {
   const number = Number(value);
   return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
 };
+const projectDimension = (value, fallback) => {
+  const number = Number(value);
+  return Number.isFinite(number) ? Math.max(0, number) : fallback;
+};
 const projectCopyKeys = [
   "back", "dateLabel", "roleLabel", "softwareLabel", "rendererLabel", "mediaLabel",
   "emptyGallery", "previousLabel", "previousTitle", "allLabel", "nextLabel", "nextTitle",
@@ -347,8 +351,8 @@ const normalizeProjectVisuals = (value) => {
         x: projectNumber(item.x, 0, -500, 500),
         y: projectNumber(item.y, 0, -500, 500),
         ...(item.size != null ? { size: projectNumber(item.size, 24, 10, 128) } : {}),
-        ...(item.width != null ? { width: projectNumber(item.width, 240, part === "card" ? 40 : 20, part === "card" ? 100 : 1200) } : {}),
-        ...(item.height != null ? { height: projectNumber(item.height, 100, 20, 1000) } : {}),
+        ...(item.width != null ? { width: projectDimension(item.width, 240) } : {}),
+        ...(item.height != null ? { height: projectDimension(item.height, 100) } : {}),
       };
     }
     visuals.cardElements = cardElements;
