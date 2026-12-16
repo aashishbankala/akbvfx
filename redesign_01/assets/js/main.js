@@ -29,9 +29,11 @@ const createMedia = (project, className = "project-media", mediaStyle = "") => {
     const isDetail = className.includes("detail-media");
     const controls = isDetail ? " controls" : "";
     const autoplay = isDetail ? " autoplay" : "";
-    const preload = isDetail ? "auto" : "metadata";
+    const source = mediaSource(project.cover);
+    const sourceAttribute = isDetail ? `src="${source}"` : `data-src="${source}"`;
+    const preload = isDetail ? "auto" : "none";
     return `
-      <video class="${className}"${style} src="${mediaSource(project.cover)}"${autoplay} muted loop${controls} playsinline preload="${preload}"></video>
+      <video class="${className}"${style} ${sourceAttribute}${autoplay} muted loop${controls} playsinline preload="${preload}"></video>
     `;
   }
 
@@ -184,6 +186,10 @@ const setupCardVideoPlayback = () => {
   const visibleVideos = new Set();
   const updatePlayback = (video) => {
     if (visibleVideos.has(video) && !document.hidden) {
+      if (!video.hasAttribute("src") && video.dataset.src) {
+        video.src = video.dataset.src;
+        video.load();
+      }
       if (video.paused) video.play().catch(() => {});
     } else {
       video.pause();
@@ -384,7 +390,7 @@ const renderGalleryItem = (item, showCaption = true, index = 0) => {
   if (item.type === "video") {
     return `
       <figure class="gallery-item${layoutClass}" data-edit-media="gallery" data-media-index="${index}">
-        <video src="${src}" aria-label="${mediaLabel}" muted loop controls playsinline preload="metadata"></video>
+        <video data-src="${src}" aria-label="${mediaLabel}" muted loop controls playsinline preload="none"></video>
         ${figcaption}
       </figure>
     `;
