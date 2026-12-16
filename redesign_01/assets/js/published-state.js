@@ -1,6 +1,6 @@
 window.AKBVFX_PUBLISHED_STATE = {
   "format": "akbvfx-redesign-state-v1",
-  "exportedAt": "2026-11-30T21:22:24.561Z",
+  "exportedAt": "2026-12-16T05:47:43.136Z",
   "settings": {
     "eyebrow": "Work",
     "main": "Project",
@@ -22,70 +22,97 @@ window.AKBVFX_PUBLISHED_STATE = {
   },
   "custom": [
     {
-      "slug": "airpods-cg-integration",
-      "title": "AirPods: CG Integration",
-      "kicker": "Lighting / Texturing  /  Compositing / Look Dev",
+      "slug": "nike-defy-the-ordinary",
+      "title": "Nike - Defy the Ordinary",
+      "kicker": "New Project",
       "date": "2026",
       "role": "VFX Artist",
       "renderer": "",
-      "description": "2 AirPods on the floor. Only one of them is real.\n\nA photoreal CG case, textured and lit to match the plate and composited beside the real one, until animation reveals the fake.",
+      "description": "",
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
-      "software": [
-        "Maya",
-        "Nuke",
-        "Substance Painter"
-      ],
+      "software": [],
       "coverType": "image",
       "cover": "assets/images/project-placeholder.svg",
       "visuals": {
         "text": {},
-        "positions": {}
+        "positions": {},
+        "coverRadius": 14,
+        "cardRadius": 14,
+        "cardTitleSize": 29,
+        "cardKickerSize": 13
       },
       "gallery": []
     }
   ],
   "projects": [
     {
-      "slug": "airpods-cg-integration",
-      "title": "AirPods: CG Integration",
-      "kicker": "Lighting / Texturing  /  Compositing / Look Dev",
+      "slug": "nike-defy-the-ordinary",
+      "title": "Nike - Defy the Ordinary",
+      "kicker": "Houdini / Procedural morph effect / vdb sdf",
       "date": "2026",
-      "role": "VFX Artist",
-      "renderer": "Arnold",
-      "description": "Two AirPods. Only one of them is real.\n\nA photoreal CG case, textured and lit to match the plate and composited beside the real one, until animation reveals the fake.",
+      "role": "Responsible for All Aspects except Model",
+      "renderer": "Karma XPU",
+      "description": "",
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
       "software": [
-        "Maya",
-        "Nuke",
-        "Substance Painter"
+        "Houdini"
       ],
       "coverType": "video",
-      "cover": "assets/media/projects/AIRPODS_FULL_BREAKDOWN_5MB.mp4",
+      "cover": "assets/media/projects/8DC16233-99AB-4003-824F-923ECE8CEA73.mov",
       "visuals": {
-        "text": {
-          "software": {
-            "size": 16,
-            "color": ""
-          }
-        },
+        "text": {},
         "positions": {},
+        "coverRadius": 14,
         "cardRadius": 14,
         "cardTitleSize": 29,
-        "cardKickerSize": 13,
-        "coverCrop": {
-          "x": 41.68001506746432,
-          "y": -100,
-          "scale": 1.0690410294556267
-        },
-        "previousCoverCrop": {
-          "x": 22.087238436291607,
-          "y": -100,
-          "scale": 1.0690410294556267
-        }
+        "cardKickerSize": 13
       },
-      "gallery": []
+      "gallery": [
+        {
+          "type": "video",
+          "src": "assets/media/projects/shoe_morph_01.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 18
+        },
+        {
+          "type": "video",
+          "src": "assets/media/projects/shoe_morph_02.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 18
+        },
+        {
+          "type": "video",
+          "src": "assets/media/projects/shoe_morph_03.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 18
+        },
+        {
+          "type": "video",
+          "src": "assets/media/projects/shoe_morph_04.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 18
+        },
+        {
+          "type": "video",
+          "src": "assets/media/projects/shoe_morph_09.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 18
+        },
+        {
+          "type": "video",
+          "src": "assets/media/projects/shoe_morph_13_nike_black.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 18
+        }
+      ]
     },
     {
       "slug": "houdini-venom-tendrils",
@@ -166,6 +193,73 @@ window.AKBVFX_PUBLISHED_STATE = {
       ]
     },
     {
+      "slug": "houdini-procedural-texturing-programming",
+      "title": "Procedural Texturing",
+      "kicker": "Houdini COPs & VEX / Nuke AOVs",
+      "date": "2026",
+      "role": "All aspects except models",
+      "renderer": "Karma XPU",
+      "description": "A procedural texturing and programming test in Houdini, built around controlled variation, surface breakup, and reusable logic. It highlights technical workflow thinking as much as the final visual result.",
+      "copy": {},
+      "breakdownHeading": "Technical Process & BTS",
+      "software": [
+        "Houdini",
+        "Nuke"
+      ],
+      "coverType": "video",
+      "cover": "assets/media/projects/houdini-procedural-texturing-programming.mp4",
+      "visuals": {
+        "text": {},
+        "positions": {},
+        "coverRadius": 14,
+        "cardRadius": 14,
+        "cardTitleSize": 29,
+        "cardKickerSize": 13
+      },
+      "gallery": [
+        {
+          "type": "video",
+          "src": "assets/media/projects/houdini-procedural-texturing-programming.mp4",
+          "caption": "Procedural texturing and programming preview.",
+          "alt": "",
+          "radius": 14
+        }
+      ]
+    },
+    {
+      "slug": "unreal-one-last-time-cybercity",
+      "title": "One Last Time: Cyber City",
+      "kicker": "UE / Cinematic Environment / Concept Trailer",
+      "date": "2026",
+      "role": "Project Manager · Producer · Editor · Camera · Sound",
+      "renderer": "Unreal Engine",
+      "description": "A cinematic cyber city environment created in Unreal Engine, featuring dramatic lighting, atmospheric depth, and a moody neon aesthetic.",
+      "copy": {},
+      "breakdownHeading": "Technical Process & BTS",
+      "software": [
+        "Unreal Engine"
+      ],
+      "coverType": "video",
+      "cover": "assets/media/projects/unreal-one-last-time-cybercity-john-wick.mp4",
+      "visuals": {
+        "text": {},
+        "positions": {},
+        "coverRadius": 14,
+        "cardRadius": 14,
+        "cardTitleSize": 29,
+        "cardKickerSize": 13
+      },
+      "gallery": [
+        {
+          "type": "video",
+          "src": "assets/media/projects/unreal-one-last-time-cybercity-john-wick.mp4",
+          "caption": "",
+          "alt": "",
+          "radius": 14
+        }
+      ]
+    },
+    {
       "slug": "maya-swedish-bar",
       "title": "Swedish Bar Environment",
       "kicker": "Orthographic / Animated 3D Environment / Custom Built",
@@ -242,71 +336,45 @@ window.AKBVFX_PUBLISHED_STATE = {
       ]
     },
     {
-      "slug": "houdini-procedural-texturing-programming",
-      "title": "Procedural Texturing",
-      "kicker": "Houdini COPs & VEX / Nuke AOVs",
+      "slug": "airpods-cg-integration",
+      "title": "AirPods: CG Integration",
+      "kicker": "Lighting / Texturing  /  Compositing / Look Dev",
       "date": "2026",
-      "role": "All aspects except models",
-      "renderer": "Karma XPU",
-      "description": "A procedural texturing and programming test in Houdini, built around controlled variation, surface breakup, and reusable logic. It highlights technical workflow thinking as much as the final visual result.",
+      "role": "VFX Artist",
+      "renderer": "Arnold",
+      "description": "Two AirPods. Only one of them is real.\n\nA photoreal CG case, textured and lit to match the plate and composited beside the real one, until animation reveals the fake.",
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
       "software": [
-        "Houdini",
-        "Nuke"
+        "Maya",
+        "Nuke",
+        "Substance Painter"
       ],
       "coverType": "video",
-      "cover": "assets/media/projects/houdini-procedural-texturing-programming.mp4",
+      "cover": "assets/media/projects/AIRPODS_FULL_BREAKDOWN_5MB.mp4",
       "visuals": {
-        "text": {},
+        "text": {
+          "software": {
+            "size": 16,
+            "color": ""
+          }
+        },
         "positions": {},
-        "coverRadius": 14,
         "cardRadius": 14,
         "cardTitleSize": 29,
-        "cardKickerSize": 13
-      },
-      "gallery": [
-        {
-          "type": "video",
-          "src": "assets/media/projects/houdini-procedural-texturing-programming.mp4",
-          "caption": "Procedural texturing and programming preview.",
-          "alt": "",
-          "radius": 14
+        "cardKickerSize": 13,
+        "coverCrop": {
+          "x": 41.68001506746432,
+          "y": -100,
+          "scale": 1.0690410294556267
+        },
+        "previousCoverCrop": {
+          "x": 22.087238436291607,
+          "y": -100,
+          "scale": 1.0690410294556267
         }
-      ]
-    },
-    {
-      "slug": "unreal-one-last-time-cybercity",
-      "title": "One Last Time: Cyber City",
-      "kicker": "UE / Cinematic Environment / Concept Trailer",
-      "date": "2026",
-      "role": "Project Manager · Producer · Editor · Camera · Sound",
-      "renderer": "Unreal Engine",
-      "description": "A cinematic cyber city environment created in Unreal Engine, featuring dramatic lighting, atmospheric depth, and a moody neon aesthetic.",
-      "copy": {},
-      "breakdownHeading": "Technical Process & BTS",
-      "software": [
-        "Unreal Engine"
-      ],
-      "coverType": "video",
-      "cover": "assets/media/projects/unreal-one-last-time-cybercity-john-wick.mp4",
-      "visuals": {
-        "text": {},
-        "positions": {},
-        "coverRadius": 14,
-        "cardRadius": 14,
-        "cardTitleSize": 29,
-        "cardKickerSize": 13
       },
-      "gallery": [
-        {
-          "type": "video",
-          "src": "assets/media/projects/unreal-one-last-time-cybercity-john-wick.mp4",
-          "caption": "",
-          "alt": "",
-          "radius": 14
-        }
-      ]
+      "gallery": []
     },
     {
       "slug": "houdini-procedural-landscape",
@@ -497,7 +565,8 @@ window.AKBVFX_PUBLISHED_STATE = {
       "#020303",
       "#0b0f0d",
       "#98a39c",
-      "#8affdc"
+      "#8affdc",
+      "#8fdea2"
     ],
     "removed": []
   }
