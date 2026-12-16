@@ -1164,13 +1164,14 @@
     for (const media of project.gallery) mediaOptions.set(media.src, media.type);
   }
   mediaOptions.set("assets/media/projects/AIRPODS_FULL_BREAKDOWN_5MB.mp4", "video");
-  for (const [src, type] of mediaOptions) {
-    if (type === "pdf" || !window.AKBVFX_isSafeMediaPath(src)) continue;
+  const addMediaOption = (src, type) => {
+    if (type === "pdf" || !window.AKBVFX_isSafeMediaPath(src)) return;
+    if ([...mediaLibrary.querySelectorAll("button[data-src]")].some((item) => item.dataset.src === src)) return;
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.src = src;
     button.dataset.type = type;
-    button.title = src;
+    button.title = mediaImport?.fullPath(src) || src;
     if (type === "image") {
       const image = document.createElement("img");
       image.src = src;
@@ -1179,11 +1180,13 @@
       button.appendChild(image);
     } else {
       const label = document.createElement("span");
-      label.textContent = `▶ ${src}`;
+      label.textContent = `▶ ${window.AKBVFX_mediaFileName(src)}`;
       button.appendChild(label);
     }
     mediaLibrary.appendChild(button);
-  }
+  };
+  for (const [src, type] of mediaOptions) addMediaOption(src, type);
+  control("projectsMediaImport").addEventListener("akbvfx:media-imported", (event) => addMediaOption(event.detail.path, event.detail.type));
   mediaLibrary.addEventListener("click", (event) => {
     if (isMultiSelection()) return;
     const button = event.target.closest("button[data-src]");

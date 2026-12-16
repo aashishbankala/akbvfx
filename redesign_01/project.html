@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/styles.css?v=20261130-2" />
     <link rel="stylesheet" href="assets/css/footer-theme.css?v=20261128-1" />
-    <link rel="stylesheet" href="assets/css/project-editor.css?v=20261214-1" />
+    <link rel="stylesheet" href="assets/css/project-editor.css?v=20261214-3" />
     <link rel="stylesheet" href="assets/css/color-library.css?v=20261201-1" />
     <link rel="stylesheet" href="assets/css/mobile-nav-motion.css?v=20261213-1" />
   </head>
@@ -76,7 +76,7 @@
           </div>
 
           <section class="project-visual-inspector" aria-label="Visual editing controls">
-            <p class="project-visual-hint">Click any project text, including empty values, to edit it here. Add a text box or duplicate selected text, then drag it into place. Ctrl+C and Ctrl+V copy and paste selected text boxes. Shift-click or Ctrl-click to select more. Dragging snaps to the 8 px grid, nearby elements, and margins. Hold Ctrl while dragging to move freely. Ctrl+Z undoes; Ctrl+Shift+Z redoes, including after saving.</p>
+            <p class="project-visual-hint">Click any project text, including empty values, to edit it here. Add a text box or duplicate selected text, then drag it into place. Drag BTS media to reorder it in the grid. Ctrl+C and Ctrl+V copy and paste selected text boxes. Shift-click or Ctrl-click to select more. Text dragging snaps to the 8 px grid, nearby elements, and margins. Hold Ctrl while dragging text to move freely. Ctrl+Z undoes; Ctrl+Shift+Z redoes, including after saving.</p>
             <div class="project-text-box-actions">
               <button id="projectAddTextBox" type="button">Add text box</button>
               <button id="projectDuplicateTextBox" type="button" disabled>Duplicate selected text</button>
@@ -100,6 +100,7 @@
               <div class="project-media-path"><code data-media-current-path></code><button type="button" data-media-copy-path>Copy path</button></div>
               <p>Site media folder</p>
               <code class="project-media-destination" data-media-destination></code>
+              <button type="button" data-media-connect-folder hidden>Connect site folder</button>
               <a data-media-local-link target="_blank" rel="noopener" hidden>Open local editor for uploads</a>
               <div class="project-media-dropzone" data-media-dropzone>Drop a video, image, or PDF here</div>
               <label>Use imported file as<select data-media-place><option value="selected">Selected media, or add to gallery</option><option value="gallery">New gallery item</option><option value="cover">Project cover</option></select></label>
@@ -190,8 +191,8 @@
     <script src="assets/js/main.js?v=20261213-4"></script>
     <script src="assets/js/editor-local.js?v=20261201-1"></script>
     <script src="assets/js/editor-snap.js?v=20261128-1"></script>
-    <script src="assets/js/media-import.js?v=20261214-1"></script>
+    <script src="assets/js/media-import.js?v=20261214-2"></script>
     <script src="assets/js/color-library.js?v=20261201-5"></script>
-    <script src="assets/js/project-editor.js?v=20261201-2"></script>
+    <script src="assets/js/project-editor.js?v=20261214-2"></script>
   </body>
 </html>

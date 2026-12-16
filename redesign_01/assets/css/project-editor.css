@@ -309,6 +309,48 @@
 .project-editor form {
   max-height: 100%;
   height: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.project-editor,
+.project-editor form,
+.project-visual-inspector,
+.project-visual-controls,
+.project-visual-page-controls,
+.project-editor-fields,
+.project-editor-media-fields,
+.project-editor-media-list,
+.project-editor-media-row {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.project-visual-inspector,
+.project-visual-controls,
+.project-visual-page-controls {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-visual-inspector label,
+.project-visual-controls label,
+.project-visual-page-controls label {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.project-editor input,
+.project-editor select,
+.project-editor textarea {
+  max-width: 100%;
+}
+
+.project-editor form > *,
+.project-visual-inspector > *,
+.project-visual-controls > *,
+.project-visual-page-controls > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 body.project-editing .site-shell {
@@ -385,6 +427,7 @@ body.project-editing .project-edit-toolbar {
 .project-visual-media-library {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 100px;
   gap: 0.4rem;
   max-height: 220px;
   overflow-y: auto;
@@ -392,8 +435,8 @@ body.project-editing .project-edit-toolbar {
 
 .project-editor .project-visual-media-library button {
   min-width: 0;
-  min-height: 90px;
-  height: auto;
+  min-height: 0;
+  height: 100px;
   overflow: hidden;
   padding: 0;
   border-radius: 8px;
@@ -409,12 +452,15 @@ body.project-editing .project-edit-toolbar {
 }
 
 .project-visual-media-library span {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
   padding: 0.3rem;
   overflow: hidden;
   color: #d9f4dc;
   font-size: 0.66rem;
   overflow-wrap: anywhere;
+  word-break: break-word;
   text-align: left;
 }
 
@@ -457,6 +503,17 @@ body.project-editing .project-edit-toolbar {
   font-size: 0.85rem;
   text-align: center;
   text-decoration: none;
+}
+
+.project-media-import [data-media-connect-folder]:not([hidden]) {
+  display: block;
+  width: 100%;
+  margin: 0.65rem 0;
+  border: 1px solid rgba(136, 238, 164, 0.65);
+  border-radius: 10px;
+  background: rgba(79, 143, 88, 0.28);
+  color: #e3f4e3;
+  font-weight: 700;
 }
 
 .project-media-path {
@@ -506,6 +563,26 @@ body.project-editing .detail-page [data-edit-media] {
 body.project-editing .detail-page [data-edit-field]:active,
 body.project-editing .detail-page [data-edit-media]:active {
   cursor: grabbing;
+}
+
+body.project-editing .gallery-grid > .gallery-item {
+  cursor: grab;
+  touch-action: none;
+}
+
+body.project-editing .gallery-grid > .gallery-item.is-reordering {
+  opacity: 0.24;
+}
+
+.gallery-drag-preview {
+  position: fixed;
+  z-index: 250;
+  margin: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 2px #88eea4;
+  will-change: transform;
 }
 
 body.project-editing .detail-page [data-edit-field]:hover,

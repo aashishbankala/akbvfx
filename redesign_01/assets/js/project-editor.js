@@ -63,8 +63,8 @@
     article.querySelectorAll('[data-edit-media="gallery"]').forEach((element) => {
       const item = target.gallery[Number(element.dataset.mediaIndex)];
       if (item?.radius != null) element.style.borderRadius = `${item.radius}px`;
-      const position = visuals.positions?.[`gallery:${element.dataset.mediaIndex}`];
-      if (position) element.style.translate = `${position.x}px ${position.y}px`;
+      // Gallery media always occupies a grid slot; legacy free offsets caused overlaps.
+      element.style.translate = "";
     });
   };
   window.AKBVFX_applyProjectVisuals = applyVisuals;
@@ -309,6 +309,7 @@
     : detail.querySelector(selected?.index < 0 ? '[data-edit-media="cover"]' : `[data-edit-media="gallery"][data-media-index="${selected.index}"]`);
   const activeSelection = (type) => [...selections].reverse().find((item) => item.type === type);
   const setPosition = (selected, x, y) => {
+    if (selected.type === "media" && selected.index >= 0) return;
     draftVisuals.positions ||= {};
     draftVisuals.positions[positionKey(selected)] = { x, y };
     project.visuals = draftVisuals;
@@ -327,6 +328,11 @@
   };
   const closeEditor = (discard = true) => {
     drag = null;
+    if (galleryDrag) {
+      galleryDrag.ghost?.remove();
+      galleryDrag.item.classList.remove("is-reordering");
+      galleryDrag = null;
+    }
     clearSnapGuides();
     if (discard && openingSnapshot) {
       const keys = ["title", "kicker", "date", "role", "renderer", "description", "breakdownHeading", "software", "coverType", "cover", "gallery", "visuals", "copy"];
@@ -364,6 +370,7 @@
     control("projectVisualText").hidden = !text;
     control("projectVisualMedia").hidden = !media;
     control("projectVisualPosition").hidden = !selection;
+    if (selection?.type === "media" && selection.index >= 0) control("projectVisualPosition").hidden = true;
     if (!selection) {
       control("projectVisualSelection").textContent = "Select an element on the page";
       return;
@@ -612,13 +619,53 @@
   const selectionForTarget = (target) => target.dataset.editField
     ? { type: "text", key: target.dataset.editField, index: -1 }
     : { type: "media", key: "", index: target.dataset.mediaIndex == null ? -1 : Number(target.dataset.mediaIndex) };
+  const galleryItems = () => [...detail.querySelectorAll('.gallery-grid > [data-edit-media="gallery"]')];
+  const animateGalleryReflow = (before, dragged) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const item of galleryItems()) {
+      if (item === dragged || !before.has(item)) continue;
+      const old = before.get(item);
+      const next = item.getBoundingClientRect();
+      const dx = old.left - next.left;
+      const dy = old.top - next.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      item.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+        { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+  };
+  let galleryDrag = null;
+  const finishGalleryDrag = () => {
+    if (!galleryDrag) return;
+    const { item, ghost, reordered } = galleryDrag;
+    ghost?.remove();
+    item.classList.remove("is-reordering");
+    if (reordered) {
+      const rows = [...mediaList.children];
+      mediaList.replaceChildren(...galleryItems().map((element) => rows[Number(element.dataset.mediaIndex)]));
+      project.gallery = collectMedia();
+      project.visuals = draftVisuals;
+      selection = null;
+      selections = [];
+      refreshPreview();
+      setStatus("BTS media order updated. Save changes to keep it, or Undo to restore it.");
+    }
+    suppressNextClick = galleryDrag.moved;
+    galleryDrag = null;
+  };
   let drag = null;
   let suppressNextClick = false;
   detail.addEventListener("pointerdown", (event) => {
-    if (dialog.hidden || event.pointerType === "touch" || event.button !== 0 || event.shiftKey) return;
+    if (dialog.hidden || event.button !== 0 || event.shiftKey) return;
     suppressNextClick = false;
     const target = event.target.closest("[data-edit-field], [data-edit-media]");
     if (!target || !detail.contains(target)) return;
+    if (target.matches('[data-edit-media="gallery"]') && !event.ctrlKey && !event.metaKey) {
+      galleryDrag = { item: target, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
+        moved: false, reordered: false };
+      event.preventDefault();
+      return;
+    }
+    if (event.pointerType === "touch") return;
     const item = selectionForTarget(target);
     const deferredSelection = event.ctrlKey || event.metaKey;
     if (document.activeElement?.matches?.("input, textarea")) document.activeElement.blur();
@@ -636,6 +683,55 @@
     event.preventDefault();
   }, true);
   detail.addEventListener("pointermove", (event) => {
+    if (galleryDrag?.pointerId === event.pointerId) {
+      const dx = event.clientX - galleryDrag.startX;
+      const dy = event.clientY - galleryDrag.startY;
+      if (!galleryDrag.moved && Math.hypot(dx, dy) > 7) {
+        const item = galleryDrag.item;
+        const rect = item.getBoundingClientRect();
+        galleryDrag.slots = galleryItems().map((element) => {
+          const slot = element.getBoundingClientRect();
+          return { x: (slot.left + slot.right) / 2 + window.scrollX,
+            y: (slot.top + slot.bottom) / 2 + window.scrollY };
+        });
+        const ghost = item.cloneNode(true);
+        ghost.classList.add("gallery-drag-preview");
+        ghost.removeAttribute("data-editor-selected");
+        Object.assign(ghost.style, { left: `${rect.left}px`, top: `${rect.top}px`,
+          width: `${rect.width}px`, height: `${rect.height}px` });
+        document.body.appendChild(ghost);
+        galleryDrag.ghost = ghost;
+        item.classList.add("is-reordering");
+        galleryDrag.moved = true;
+        item.setPointerCapture?.(event.pointerId);
+      }
+      if (!galleryDrag.moved) return;
+      galleryDrag.ghost.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      if (event.clientY < 70) window.scrollBy(0, -18);
+      else if (event.clientY > window.innerHeight - 70) window.scrollBy(0, 18);
+      const pointerX = event.clientX + window.scrollX;
+      const pointerY = event.clientY + window.scrollY;
+      let targetIndex = 0;
+      let bestDistance = Infinity;
+      galleryDrag.slots.forEach((slot, index) => {
+        const distance = (slot.x - pointerX) ** 2 + (slot.y - pointerY) ** 2;
+        if (distance < bestDistance) { bestDistance = distance; targetIndex = index; }
+      });
+      const items = galleryItems();
+      if (items.indexOf(galleryDrag.item) === targetIndex) return;
+      if (!galleryDrag.reordered) {
+        recordHistory(`gallery-reorder:${event.timeStamp}`);
+        for (const key of Object.keys(draftVisuals.positions || {})) {
+          if (key.startsWith("gallery:")) delete draftVisuals.positions[key];
+        }
+        galleryDrag.reordered = true;
+      }
+      const before = new Map(items.map((element) => [element, element.getBoundingClientRect()]));
+      const remaining = items.filter((element) => element !== galleryDrag.item);
+      galleryDrag.item.parentElement.insertBefore(galleryDrag.item, remaining[targetIndex] || null);
+      animateGalleryReflow(before, galleryDrag.item);
+      return;
+    }
     if (!drag || event.pointerId !== drag.pointerId) return;
     const rawX = event.clientX - drag.startX;
     const rawY = event.clientY - drag.startY;
@@ -673,6 +769,10 @@
     );
   }, true);
   const endDrag = (event) => {
+    if (galleryDrag?.pointerId === event.pointerId) {
+      finishGalleryDrag();
+      return;
+    }
     if (drag?.pointerId !== event.pointerId) return;
     if (event.type === "pointerup" && !drag.moved && drag.deferredSelection) {
       selectElement(drag.target.type, drag.target.key, drag.target.index, true);
@@ -839,13 +939,14 @@
     for (const media of item.gallery) mediaOptions.set(media.src, media.type);
   }
   mediaOptions.set("assets/media/projects/AIRPODS_FULL_BREAKDOWN_5MB.mp4", "video");
-  for (const [src, type] of mediaOptions) {
-    if (type === "pdf" || !window.AKBVFX_isSafeMediaPath(src)) continue;
+  const addMediaOption = (src, type) => {
+    if (type === "pdf" || !window.AKBVFX_isSafeMediaPath(src)) return;
+    if ([...library.querySelectorAll("button[data-src]")].some((item) => item.dataset.src === src)) return;
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.src = src;
     button.dataset.type = type;
-    button.title = src;
+    button.title = mediaImport?.fullPath(src) || src;
     if (type === "image") {
       const thumbnail = document.createElement("img");
       thumbnail.src = src;
@@ -854,11 +955,13 @@
       button.appendChild(thumbnail);
     } else {
       const label = document.createElement("span");
-      label.textContent = `▶ ${src}`;
+      label.textContent = `▶ ${window.AKBVFX_mediaFileName(src)}`;
       button.appendChild(label);
     }
     library.appendChild(button);
-  }
+  };
+  for (const [src, type] of mediaOptions) addMediaOption(src, type);
+  control("projectMediaImport").addEventListener("akbvfx:media-imported", (event) => addMediaOption(event.detail.path, event.detail.type));
   library.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-src]");
     if (!button) return;
