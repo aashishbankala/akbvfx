@@ -16,8 +16,12 @@
   const heading = document.querySelector("[data-projects-heading]");
   const settingsKey = "akbvfx-projects-page-settings-v1";
   const historyKey = "akbvfx-projects-page-history-v1";
-  const originalCustomSlugs = new Set(window.AKBVFX_CUSTOM_PROJECTS.map((item) => item.slug));
-  const builtInDefaults = defaults.filter((item) => !originalCustomSlugs.has(item.slug)).map(clone);
+  const builtInSlugs = new Set(window.AKBVFX_BUILT_IN_PROJECT_SLUGS);
+  const builtInDefaults = defaults.filter((item) => builtInSlugs.has(item.slug)).map(clone);
+  const currentCustomProjects = () => projects
+    .filter((project) => !builtInSlugs.has(project.slug))
+    .map((project) => window.AKBVFX_normalizeCustomProject(project))
+    .filter(Boolean);
   const defaultSettings = {
     eyebrow: "Work", main: "Project", accentText: "Breakdowns", color: "#88eea4", size: null, elements: {},
     ...(window.AKBVFX_PUBLISHED_STATE?.settings || {}),
@@ -436,7 +440,7 @@
 
   const snapshot = () => JSON.stringify({
     settings,
-    custom: window.AKBVFX_CUSTOM_PROJECTS,
+    custom: currentCustomProjects(),
     projects: projects.map((project) => {
       const base = defaults.find((item) => item.slug === project.slug);
       return base ? { slug: project.slug, ...window.AKBVFX_normalizeProjectEdit(base, project) } : clone(project);
@@ -542,6 +546,7 @@
       const baseline = window.AKBVFX_normalizeProjectEdit(base, base);
       if (JSON.stringify(edit) !== JSON.stringify(baseline)) overrides[project.slug] = edit;
     }
+    window.AKBVFX_CUSTOM_PROJECTS = currentCustomProjects();
     const writes = [
       [window.AKBVFX_CUSTOM_PROJECT_STORAGE_KEY, JSON.stringify(window.AKBVFX_CUSTOM_PROJECTS)],
       [window.AKBVFX_PROJECT_EDIT_STORAGE_KEY, JSON.stringify(overrides)],

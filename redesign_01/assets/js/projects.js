@@ -247,6 +247,7 @@ window.AKBVFX_PROJECTS.sort(
 // Later local editor changes remain in this browser until a new site-data export is published.
 const projectEditStorageKey = "akbvfx-project-edits-v1";
 const projectDefaults = window.AKBVFX_PROJECTS.map((project) => JSON.parse(JSON.stringify(project)));
+window.AKBVFX_BUILT_IN_PROJECT_SLUGS = projectDefaults.map((project) => project.slug);
 const projectText = (value, fallback = "") =>
   typeof value === "string" ? value.slice(0, 5000) : fallback;
 const safeProjectMediaPath = (value) => {
