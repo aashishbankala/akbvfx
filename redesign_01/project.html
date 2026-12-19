@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="en">
   <head>
+<script>
+if (matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px)').matches) {
+  const page = location.pathname.split('/').pop();
+  const slug = new URLSearchParams(location.search).get('slug');
+  const sections = {'projects.html':'work','artwork.html':'art','about.html':'about'};
+  const section = page === 'project.html' && slug ? 'work/' + encodeURIComponent(slug) : sections[page] || 'home';
+  location.replace('mobile/index.html?compare=mint#' + section);
+}
+</script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="AKB VFX project detail page." />
@@ -8,9 +18,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261130-2" />
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261216-1" />
     <link rel="stylesheet" href="assets/css/footer-theme.css?v=20261128-1" />
-    <link rel="stylesheet" href="assets/css/project-editor.css?v=20261214-3" />
+    <link rel="stylesheet" href="assets/css/project-editor.css?v=20261216-5" />
     <link rel="stylesheet" href="assets/css/color-library.css?v=20261201-1" />
     <link rel="stylesheet" href="assets/css/mobile-nav-motion.css?v=20261213-1" />
   </head>
@@ -67,16 +77,26 @@
       </div>
       <aside class="project-editor" id="projectEditor" role="dialog" aria-modal="false" aria-labelledby="projectEditorTitle" hidden>
         <form id="projectEditForm">
-          <div class="project-editor-header">
-            <div>
+          <div class="project-editor-sticky">
+            <div class="project-editor-header">
               <p class="project-editor-kicker">Project editor</p>
               <h2 id="projectEditorTitle">Edit project</h2>
             </div>
-            <button class="project-editor-close" id="projectEditClose" type="button" aria-label="Close editor">×</button>
+            <div class="project-editor-primary-actions" aria-label="Project edit actions">
+              <button class="project-editor-save" type="submit">Save changes</button>
+              <button id="projectEditClose" type="button">Cancel</button>
+              <button id="projectEditUndoTop" type="button" aria-keyshortcuts="Control+Z" disabled>Undo</button>
+              <button id="projectEditRedoTop" type="button" aria-keyshortcuts="Control+Shift+Z" disabled>Redo</button>
+            </div>
+            <div class="project-editor-quick-actions" aria-label="Media shortcuts">
+              <button id="projectQuickAddMedia" type="button">Add media</button>
+              <button id="projectQuickChooseFile" type="button">Choose file</button>
+              <button id="projectQuickPastePath" type="button">Paste path</button>
+            </div>
           </div>
 
           <section class="project-visual-inspector" aria-label="Visual editing controls">
-            <p class="project-visual-hint">Click any project text, including empty values, to edit it here. Add a text box or duplicate selected text, then drag it into place. Drag BTS media to reorder it in the grid. Ctrl+C and Ctrl+V copy and paste selected text boxes. Shift-click or Ctrl-click to select more. Text dragging snaps to the 8 px grid, nearby elements, and margins. Hold Ctrl while dragging text to move freely. Ctrl+Z undoes; Ctrl+Shift+Z redoes, including after saving.</p>
+            <p class="project-visual-hint">Double-click page text to type directly, or click once to edit it here. Add a text box or duplicate selected text, then drag it into place. Drag BTS media to reorder it in the grid. Ctrl+C and Ctrl+V copy and paste selected text boxes. Shift-click or Ctrl-click to select more. Text dragging snaps to the 8 px grid, nearby elements, and margins. Hold Ctrl while dragging text to move freely. Ctrl+Z undoes; Ctrl+Shift+Z redoes, including after saving.</p>
             <div class="project-text-box-actions">
               <button id="projectAddTextBox" type="button">Add text box</button>
               <button id="projectDuplicateTextBox" type="button" disabled>Duplicate selected text</button>
@@ -84,7 +104,9 @@
             </div>
             <h3 id="projectVisualSelection">Select an element on the page</h3>
             <div id="projectVisualText" class="project-visual-controls" hidden>
-              <label>Text<textarea id="projectVisualTextValue" rows="3" maxlength="5000"></textarea></label>
+              <label>Text<textarea id="projectVisualTextValue" rows="5" maxlength="5000"></textarea>
+                <span id="projectVisualTextResize" class="project-text-resize-handle" role="separator" aria-label="Resize text editor" aria-orientation="horizontal" tabindex="0">Drag to resize text area</span>
+              </label>
               <label>Text size <output id="projectVisualSizeOutput"></output><input id="projectVisualSize" type="range" min="12" max="128" step="1" /></label>
               <label>Text color<input id="projectVisualColor" type="color" /></label>
             </div>
@@ -107,7 +129,7 @@
               <button type="button" data-media-pick-file>Choose a file</button>
               <input type="file" data-media-file-input accept="video/*,image/*,application/pdf" hidden />
               <label>Or paste a full file path<input type="text" data-media-source-path placeholder="C:\Users\aashi\Downloads\video.mp4" /></label>
-              <button type="button" data-media-import-path>Import pasted path</button>
+              <button type="button" data-media-import-path>Use pasted path</button>
               <p data-media-import-status role="status" aria-live="polite"></p>
             </section>
             <div id="projectVisualPosition" class="project-visual-position" hidden>
@@ -191,8 +213,8 @@
     <script src="assets/js/main.js?v=20261216-1"></script>
     <script src="assets/js/editor-local.js?v=20261201-1"></script>
     <script src="assets/js/editor-snap.js?v=20261128-1"></script>
-    <script src="assets/js/media-import.js?v=20261214-2"></script>
+    <script src="assets/js/media-import.js?v=20261216-3"></script>
     <script src="assets/js/color-library.js?v=20261201-5"></script>
-    <script src="assets/js/project-editor.js?v=20261214-2"></script>
+    <script src="assets/js/project-editor.js?v=20261216-7"></script>
   </body>
 </html>
