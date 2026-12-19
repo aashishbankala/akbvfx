@@ -93,7 +93,7 @@
     <section id="contact"><h2>Get in <em>touch</em></h2>
       <a class="address" href="${links[0][1]}">${links[0][1].slice(7)}</a>
       <div class="directory">
-        <button type="button" aria-live="polite">Copy email address</button>
+        <a href="${links[0][1]}">Email link</a>
         ${[2,3,1].map(i=>`<a href="${links[i][1]}" target="_blank" rel="noopener">${links[i][0]}</a>`).join('')}
       </div>
       <div class="contact-end">
@@ -158,24 +158,6 @@
   }));
   heroName.after(roleLine);
   roleLine.innerHTML='VFX Artist <i class="role-slash">/</i> CG Generalist';
-  const copyEmail=main.querySelector('.directory button');
-  let copyTimer;
-  copyEmail.onclick=async()=>{
-    const address=main.querySelector('.address');
-    try{
-      await navigator.clipboard.writeText(address.textContent);
-      copyEmail.textContent='Email copied ✓';
-    }catch{
-      const range=document.createRange();
-      range.selectNodeContents(address);
-      const selection=window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      copyEmail.textContent=document.execCommand('copy')?'Email copied ✓':'Select and copy above';
-    }
-    clearTimeout(copyTimer);
-    copyTimer=setTimeout(()=>copyEmail.textContent='Copy email address',2400);
-  };
   const byId=id=>document.getElementById(id);
   const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   function tick(){
