@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="device-route.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020303">
 <title>Aashish Kumar Bankala · AKB VFX</title>
-<link rel="stylesheet" href="mobile.css?v=9">
+<link rel="stylesheet" href="mobile.css?v=14">
 <script>
 if(!new URLSearchParams(location.search).has('compare')){
   const url=new URL(location.href);
@@ -16,7 +17,7 @@ const comparison = new URLSearchParams(location.search).get('compare');
 if (comparison === 'mint') {
   const theme = document.createElement('link');
   theme.rel = 'stylesheet';
-  theme.href = 'mint.css?v=56';
+  theme.href = 'mint.css?v=57';
   document.head.append(theme);
 } else if (comparison) {
   const script = document.createElement('script');
@@ -24,8 +25,11 @@ if (comparison === 'mint') {
   document.head.append(script);
 }
 </script>
-<script defer src="work.js"></script>
-<script defer src="mobile.js?v=57"></script>
+<script defer src="../assets/js/published-state.js?v=20261221-import"></script>
+<script defer src="../assets/js/projects.js?v=20261221-shared"></script>
+<script defer src="work.js?v=shared1"></script>
+<script defer src="mobile.js?v=61"></script>
+<script defer src="../assets/js/logo-loader.js?v=2"></script>
 </head>
 <body>
 <header>

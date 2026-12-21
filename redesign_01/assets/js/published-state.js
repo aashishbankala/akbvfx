@@ -1,6 +1,6 @@
 window.AKBVFX_PUBLISHED_STATE = {
   "format": "akbvfx-redesign-state-v1",
-  "exportedAt": "2026-12-16T05:52:18.898Z",
+  "exportedAt": "2026-12-21T21:22:56.849Z",
   "settings": {
     "eyebrow": "Work",
     "main": "Project",
@@ -24,18 +24,20 @@ window.AKBVFX_PUBLISHED_STATE = {
     {
       "slug": "nike-defy-the-ordinary",
       "title": "Nike - Defy the Ordinary",
-      "kicker": "Houdini / Procedural morph effect / vdb sdf",
+      "kicker": "Houdini / Procedural Morph Effect / VDB SDF",
       "date": "2026",
       "role": "Responsible for All Aspects except Model",
       "renderer": "Karma XPU",
-      "description": "",
+      "description": "A spec Nike ad focused on the sole of the shoe. The morph is built procedurally in Houdini by converting both shapes to VDB SDFs and blending between them, the transition and the curl noise based morph is fully art-directable with ramps & parameters. \n\nRendered in Karma XPU Houdini. Nike text and logo animation done by Claude AI. Sound, timed and edited in Premiere Pro. Comped & graded in Nuke.",
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
       "software": [
-        "Houdini"
+        "Houdini",
+        "Nuke",
+        "Premiere Pro"
       ],
       "coverType": "video",
-      "cover": "assets/media/projects/8DC16233-99AB-4003-824F-923ECE8CEA73.mov",
+      "cover": "assets/media/projects/shoe_morph_final_graded_compressed.mov",
       "visuals": {
         "text": {},
         "positions": {},
@@ -47,42 +49,42 @@ window.AKBVFX_PUBLISHED_STATE = {
       "gallery": [
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_01.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_01.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_02.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_02.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_03.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_03.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_04.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_04.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_09.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_09.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_13_nike_black.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_11.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
@@ -94,18 +96,20 @@ window.AKBVFX_PUBLISHED_STATE = {
     {
       "slug": "nike-defy-the-ordinary",
       "title": "Nike - Defy the Ordinary",
-      "kicker": "Houdini / Procedural morph effect / vdb sdf",
+      "kicker": "Houdini / Procedural Morph Effect / VDB SDF",
       "date": "2026",
       "role": "Responsible for All Aspects except Model",
       "renderer": "Karma XPU",
-      "description": "",
+      "description": "A spec Nike ad focused on the sole of the shoe. The morph is built procedurally in Houdini by converting both shapes to VDB SDFs and blending between them, the transition and the curl noise based morph is fully art-directable with ramps & parameters. \n\nRendered in Karma XPU Houdini. Nike text and logo animation done by Claude AI. Sound, timed and edited in Premiere Pro. Comped & graded in Nuke.",
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
       "software": [
-        "Houdini"
+        "Houdini",
+        "Nuke",
+        "Premiere Pro"
       ],
       "coverType": "video",
-      "cover": "assets/media/projects/8DC16233-99AB-4003-824F-923ECE8CEA73.mov",
+      "cover": "assets/media/projects/shoe_morph_final_graded_compressed.mov",
       "visuals": {
         "text": {},
         "positions": {},
@@ -117,42 +121,42 @@ window.AKBVFX_PUBLISHED_STATE = {
       "gallery": [
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_01.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_01.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_02.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_02.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_03.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_03.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_04.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_04.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_09.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_09.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
         },
         {
           "type": "video",
-          "src": "assets/media/projects/shoe_morph_13_nike_black.mp4",
+          "src": "assets/media/projects/shoe_morph/shoe_morph_11.mp4",
           "caption": "",
           "alt": "",
           "radius": 18
@@ -162,7 +166,7 @@ window.AKBVFX_PUBLISHED_STATE = {
     {
       "slug": "houdini-venom-tendrils",
       "title": "Venom Tendrils",
-      "kicker": "Houdini / Procedural Animation / Tendrils",
+      "kicker": "Houdini / Procedural Animation / VDB & VEX",
       "date": "2026",
       "role": "All Aspects",
       "renderer": "Karma XPU",
@@ -282,7 +286,8 @@ window.AKBVFX_PUBLISHED_STATE = {
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
       "software": [
-        "Unreal Engine"
+        "Unreal Engine",
+        "Premiere Pro"
       ],
       "coverType": "video",
       "cover": "assets/media/projects/unreal-one-last-time-cybercity-john-wick.mp4",
@@ -369,13 +374,6 @@ window.AKBVFX_PUBLISHED_STATE = {
           "src": "assets/media/projects/swedish-bar-breakdown/blockout_05.jpg",
           "caption": "",
           "alt": "Swedish Bar blockout 05.",
-          "radius": 14
-        },
-        {
-          "type": "video",
-          "src": "assets/media/projects/maya-swedish-bar.mp4",
-          "caption": "",
-          "alt": "Swedish Bar environment preview.",
           "radius": 14
         }
       ]
@@ -481,7 +479,8 @@ window.AKBVFX_PUBLISHED_STATE = {
       "copy": {},
       "breakdownHeading": "Technical Process & BTS",
       "software": [
-        "Unreal Engine"
+        "Unreal Engine",
+        "Premiere Pro"
       ],
       "coverType": "video",
       "cover": "assets/media/projects/unreal-aliens-lookdev.mp4",
@@ -575,3 +574,20 @@ window.AKBVFX_PUBLISHED_STATE = {
     "removed": []
   }
 };
+
+(() => {
+  if (!(location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname))) return;
+  const data = window.AKBVFX_PUBLISHED_STATE;
+  const marker = "akbvfx-imported-export";
+  try {
+    if (localStorage.getItem(marker) === data.exportedAt) return;
+    const keys = ["akbvfx-custom-projects-v1", "akbvfx-project-edits-v1", "akbvfx-project-order-v1", "akbvfx-projects-page-settings-v1"];
+    const backup = Object.fromEntries(keys.map(key => [key, localStorage.getItem(key)]));
+    localStorage.setItem("akbvfx-before-import-" + data.exportedAt, JSON.stringify(backup));
+    localStorage.setItem(keys[0], JSON.stringify(data.custom || []));
+    localStorage.setItem(keys[1], JSON.stringify(Object.fromEntries(data.projects.map(project => [project.slug, project]))));
+    localStorage.setItem(keys[2], JSON.stringify(data.projects.map(project => project.slug)));
+    localStorage.setItem(keys[3], JSON.stringify(data.settings || {}));
+    localStorage.setItem(marker, data.exportedAt);
+  } catch (error) { console.warn("Could not import editor settings", error); }
+})();

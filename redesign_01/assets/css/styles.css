@@ -1509,6 +1509,7 @@ svg {
 
 .detail-copy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   align-content: center;
 }
@@ -1539,6 +1540,10 @@ svg {
 
 .detail-copy .project-description {
   white-space: pre-line;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .detail-media-wrap {
@@ -3265,4 +3270,13 @@ body.has-art-lightbox {
   .site-shell main.artwork-page .page-hero h1 {
     font-size: clamp(2.1rem, 7.5vw, 2.75rem);
   }
+}
+.project-card .project-software-badge {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+}
+.project-card .project-software-badge img {
+  max-width: 25px;
+  max-height: 25px;
 }

@@ -5,13 +5,14 @@ const viewer=document.querySelector('dialog');
 const frame=viewer.querySelector('.frame');
 const pager=viewer.querySelector('.pager');
 const escapeText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const heroProject=projects.find(project=>project.slug==='maya-swedish-bar')||projects[0];
 const reel={src:'assets/media/showreel.mp4',type:'video',title:'Demo Reel 2026'};
 const groups=['FX','FX','Look dev','Worlds','Worlds','Worlds','Worlds','Look dev'];
 const cards=list=>list.map(p=>`<a class="card" href="#work/${p.slug}">
   <div class="cover"><img loading="lazy" decoding="async" src="${thumbs[p.cover]}" alt=""><b aria-hidden="true">↗</b></div>
   <h3>${escapeText(p.title)}</h3><p class="meta">${escapeText(p.software.join(' · '))} &nbsp; / &nbsp; ${escapeText(p.date)}</p></a>`).join('');
 const hero=()=>`<div class="hero">
-  <img fetchpriority="high" src="${thumbs[projects[4].cover]}" alt="Swedish Bar Environment">
+  <img fetchpriority="high" src="${thumbs[heroProject.cover]}" alt="Swedish Bar Environment">
   <p class="eyebrow">VFX Artist &amp; CG Generalist</p>
   <h1>Aashish Kumar<br><em>Bankala</em></h1>
   <button class="pill" data-open="0"><i class="play"></i>Watch demo reel <small>0:38</small></button>
@@ -47,7 +48,7 @@ function detail(p){
   const gallery=p.gallery.filter(x=>x.src!==p.cover);
   media=[cover,...gallery.filter(x=>x.type!=='pdf')];
   const next=projects[(projects.indexOf(p)+1)%projects.length];
-  const fields=[['Year',p.date],['Software',p.software.join(', ')],['Responsibility',p.role],['Renderer',p.renderer]];
+  const fields=[[p.copy?.dateLabel||'Year',p.date],[p.copy?.softwareLabel||'Software',p.software.join(', ')],[p.copy?.roleLabel||'Responsibility',p.role],[p.copy?.rendererLabel||'Renderer',p.renderer]];
   return `<article><a href="#work" class="back">← All projects</a><h1>${escapeText(p.title)}</h1>
   ${tile(cover,0)}<p class="copy">${escapeText(p.description)}</p>
   <dl>${fields.filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${escapeText(v)}</dd></div>`).join('')}</dl>
@@ -121,7 +122,7 @@ function render(){
 }
 if(new URLSearchParams(location.search).get('compare')==='mint'){
   const script=document.createElement('script');
-  script.src='mint.js?v=57';
+  script.src='mint.js?v=60';
   document.head.append(script);
 }else{
   window.addEventListener('hashchange',render);

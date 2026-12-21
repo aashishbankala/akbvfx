@@ -1,4 +1,5 @@
 const projects = window.AKBVFX_PROJECTS || [];
+const listedProjects = () => projects.filter((project) => project.slug !== "showreel-2026");
 const software = window.AKBVFX_SOFTWARE || [];
 const artwork = window.AKBVFX_ARTWORK || [];
 const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
@@ -160,25 +161,26 @@ const renderSoftware = () => {
 
 const renderHomeProjects = () => {
   const rail = document.querySelector("#homeProjectRail");
-  if (!rail || !projects.length) return;
+  const displayed = listedProjects();
+  if (!rail || !displayed.length) return;
 
-  const cards = projects.map((project) => projectCard(project, "rail")).join("");
+  const cards = displayed.map((project) => projectCard(project, "rail")).join("");
   if (!rail.children.length) rail.innerHTML = cards.repeat(2);
 
-  const cycleWidth = rail.children[projects.length]?.offsetLeft - rail.children[0]?.offsetLeft;
+  const cycleWidth = rail.children[displayed.length]?.offsetLeft - rail.children[0]?.offsetLeft;
   if (!cycleWidth) return;
 
   const viewportWidth = rail.parentElement?.clientWidth || window.innerWidth;
   const gap = parseFloat(window.getComputedStyle(rail).gap) || 0;
   const copies = Math.max(3, Math.ceil((viewportWidth + gap) / cycleWidth) + 2);
-  if (rail.children.length !== copies * projects.length) rail.innerHTML = cards.repeat(copies);
+  if (rail.children.length !== copies * displayed.length) rail.innerHTML = cards.repeat(copies);
 };
 
 const renderProjectsGrid = () => {
   const grid = document.querySelector("#projectsGrid");
   if (!grid) return;
 
-  grid.innerHTML = projects.map((project) => projectCard(project, "grid")).join("");
+  grid.innerHTML = listedProjects().map((project) => projectCard(project, "grid")).join("");
 };
 window.AKBVFX_renderProjectsGrid = renderProjectsGrid;
 
@@ -424,13 +426,14 @@ const renderProjectDetail = () => {
 
   const slug = new URLSearchParams(window.location.search).get("slug") || projects[0]?.slug;
   const project = projects.find((item) => item.slug === slug);
-  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  const navigationProjects = listedProjects();
+  const projectIndex = navigationProjects.findIndex((item) => item.slug === slug);
   const previousProject =
-    projectIndex >= 0 && projects.length > 1
-      ? projects[(projectIndex - 1 + projects.length) % projects.length]
+    projectIndex >= 0 && navigationProjects.length > 1
+      ? navigationProjects[(projectIndex - 1 + navigationProjects.length) % navigationProjects.length]
       : null;
   const nextProject =
-    projectIndex >= 0 && projects.length > 1 ? projects[(projectIndex + 1) % projects.length] : null;
+    projectIndex >= 0 && navigationProjects.length > 1 ? navigationProjects[(projectIndex + 1) % navigationProjects.length] : null;
 
   if (!project) {
     detail.innerHTML = `
@@ -558,6 +561,7 @@ const setupVideoControls = () => {
 const setupDemoReelFullscreen = () => {
   const button = document.querySelector("#watchDemoReel");
   const video = document.querySelector("#heroVideo");
+  const cover = document.querySelector(".hero-video-link");
   if (!button || !video) return;
 
   let wasMuted = video.muted;
@@ -567,11 +571,11 @@ const setupDemoReelFullscreen = () => {
     video.muted = wasMuted;
   };
 
-  button.addEventListener("click", () => {
+  const openFullscreen = (restart) => {
     wasMuted = video.muted;
     video.controls = true;
     video.muted = false;
-    video.currentTime = 0;
+    if (restart) video.currentTime = 0;
 
     if (video.requestFullscreen) {
       video.requestFullscreen().catch(restoreBackgroundVideo);
@@ -583,6 +587,12 @@ const setupDemoReelFullscreen = () => {
     }
 
     video.play().catch(() => {});
+  };
+
+  button.addEventListener("click", () => openFullscreen(true));
+  cover?.addEventListener("click", (event) => {
+    event.preventDefault();
+    openFullscreen(false);
   });
 
   document.addEventListener("fullscreenchange", restoreBackgroundVideo);
@@ -723,7 +733,7 @@ const setupAutoScroll = () => {
     const measure = () => {
       if (isProjectRail) {
         const cards = element.querySelectorAll(".project-card");
-        loopPoint = (cards[projects.length]?.offsetLeft || 0) - (cards[0]?.offsetLeft || 0);
+        loopPoint = (cards[listedProjects().length]?.offsetLeft || 0) - (cards[0]?.offsetLeft || 0);
       } else {
         loopPoint = element.scrollWidth / 3;
       }

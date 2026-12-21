@@ -109,7 +109,9 @@
       </div>
     `;
     for (const name of ["type", "layout", "src", "caption", "alt", "radius"]) {
-      row.querySelector(`[data-media-field="${name}"]`).value = item[name] ?? (name === "radius" ? 18 : "");
+      row.querySelector(`[data-media-field="${name}"]`).value = name === "src"
+        ? (mediaImport?.fullPath(item.src) || item.src || "")
+        : item[name] ?? (name === "radius" ? 18 : "");
     }
     mediaList.appendChild(row);
   };
@@ -139,7 +141,7 @@
     return {
       type: get("type"),
       layout: get("layout"),
-      src: get("src"),
+      src: mediaImport?.toSiteRelative(get("src")) || get("src"),
       caption: get("caption"),
       alt: get("alt"),
       radius: Number(get("radius")),
@@ -189,8 +191,8 @@
   };
   const historyStorageKey = `${window.AKBVFX_PROJECT_EDIT_STORAGE_KEY}:history:${slug}`;
   const historyButtons = {
-    undo: [control("projectEditUndo"), control("projectUndoQuick")],
-    redo: [control("projectEditRedo"), control("projectRedoQuick")],
+    undo: [control("projectEditUndo"), control("projectEditUndoTop"), control("projectUndoQuick")],
+    redo: [control("projectEditRedo"), control("projectEditRedoTop"), control("projectRedoQuick")],
   };
   const updateHistoryControls = () => {
     for (const button of historyButtons.undo) button.disabled = !undoStack.length;
@@ -255,6 +257,7 @@
     return true;
   };
   const restoreSnapshot = (state) => {
+    inlineEdit = null;
     const values = JSON.parse(state);
     for (const key of editableKeys) {
       if (Object.hasOwn(values, key)) project[key] = values[key];
@@ -322,11 +325,13 @@
   };
 
   const refreshPreview = () => {
+    inlineEdit = null;
     project.visuals = draftVisuals;
     window.AKBVFX_renderProjectDetail?.();
     renderSelection();
   };
   const closeEditor = (discard = true) => {
+    inlineEdit?.element.blur();
     drag = null;
     if (galleryDrag) {
       galleryDrag.ghost?.remove();
@@ -348,6 +353,8 @@
     }
     dialog.hidden = true;
     document.body.classList.remove("project-editing");
+    detail.querySelectorAll(".gallery-remove-button").forEach((button) => button.remove());
+    detail.querySelector(".project-add-description")?.remove();
     detail.querySelectorAll("[data-editor-selected]").forEach((element) => element.removeAttribute("data-editor-selected"));
     selection = null;
     selections = [];
@@ -356,7 +363,29 @@
     updateHistoryControls();
     trigger.focus();
   };
+  const syncDescriptionButton = () => {
+    detail.querySelector(".project-add-description")?.remove();
+    if (dialog.hidden || project.description?.trim()) return;
+    const heading = detail.querySelector(".detail-copy h1");
+    if (!heading) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "project-add-description";
+    button.textContent = "+ Add description";
+    heading.after(button);
+  };
   const renderSelection = () => {
+    syncDescriptionButton();
+    if (!dialog.hidden) detail.querySelectorAll('[data-edit-media="gallery"]').forEach((element) => {
+      if (element.querySelector(".gallery-remove-button")) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-remove-button";
+      button.textContent = "×";
+      button.title = "Remove this gallery media";
+      button.setAttribute("aria-label", `Remove gallery media ${Number(element.dataset.mediaIndex) + 1}`);
+      element.appendChild(button);
+    });
     detail.querySelectorAll("[data-editor-selected]").forEach((element) => element.removeAttribute("data-editor-selected"));
     selections = selections.filter((item) => Boolean(selectedElement(item)));
     selection = selections.at(-1) || null;
@@ -405,7 +434,8 @@
       const item = media.index < 0 ? project : project.gallery[media.index];
       control("projectVisualMediaType").querySelector('[value="pdf"]').disabled = media.index < 0;
       control("projectVisualMediaType").value = media.index < 0 ? project.coverType : item.type;
-      control("projectVisualMediaSrc").value = media.index < 0 ? project.cover : item.src;
+      control("projectVisualMediaSrc").value = mediaImport?.fullPath(media.index < 0 ? project.cover : item.src)
+        || (media.index < 0 ? project.cover : item.src);
       const radius = media.index < 0 ? (draftVisuals.coverRadius ?? (Math.round(parseFloat(getComputedStyle(element).borderRadius)) || 18)) : (item.radius ?? 18);
       control("projectVisualRadius").value = radius;
       control("projectVisualRadiusOutput").textContent = `${radius}px`;
@@ -488,7 +518,7 @@
   });
   control("projectRemoveTextBox").addEventListener("click", removeSelectedTextBox);
   let copiedTextBox = null;
-  const isTypingTarget = (target) => Boolean(target?.closest?.("input, textarea, [contenteditable='true']"));
+  const isTypingTarget = (target) => Boolean(target?.closest?.("input, textarea, [contenteditable]"));
   document.addEventListener("keydown", (event) => {
     if (dialog.hidden || isTypingTarget(event.target)) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "c") {
@@ -653,9 +683,12 @@
     galleryDrag = null;
   };
   let drag = null;
+  let inlineEdit = null;
   let suppressNextClick = false;
   detail.addEventListener("pointerdown", (event) => {
     if (dialog.hidden || event.button !== 0 || event.shiftKey) return;
+    if (event.target.closest("[contenteditable]")) return;
+    if (event.target.closest(".gallery-remove-button")) return;
     suppressNextClick = false;
     const target = event.target.closest("[data-edit-field], [data-edit-media]");
     if (!target || !detail.contains(target)) return;
@@ -785,6 +818,32 @@
   detail.addEventListener("pointercancel", endDrag, true);
   detail.addEventListener("click", (event) => {
     if (dialog.hidden) return;
+    if (event.target.closest("[contenteditable]")) {
+      if (event.target.closest("a")) event.preventDefault();
+      return;
+    }
+    if (event.target.closest(".project-add-description")) {
+      event.preventDefault();
+      event.stopPropagation();
+      selectElement("text", "description");
+      control("projectVisualTextValue").focus();
+      return;
+    }
+    const removeButton = event.target.closest(".gallery-remove-button");
+    if (removeButton) {
+      event.preventDefault();
+      event.stopPropagation();
+      const index = Number(removeButton.closest('[data-media-index]').dataset.mediaIndex);
+      if (!Number.isInteger(index) || !mediaList.children[index]) return;
+      recordHistory("gallery-remove");
+      mediaList.children[index].remove();
+      project.gallery = collectMedia();
+      selection = null;
+      selections = [];
+      refreshPreview();
+      setStatus("Gallery media removed. Save changes to keep it, or Undo to restore it.");
+      return;
+    }
     const target = event.target.closest("[data-edit-field], [data-edit-media]");
     if (!target || !detail.contains(target)) return;
     event.preventDefault();
@@ -801,32 +860,109 @@
     selectElement(type, key, index, additive);
   }, true);
 
-  control("projectVisualTextValue").addEventListener("input", (event) => {
-    const text = activeSelection("text");
-    if (!text || selections.length > 1) return;
-    const { key } = text;
+  const updateTextValue = (key, value, sourceElement = null) => {
     recordHistory(`text:${key}`);
     if (key.startsWith("extra:")) {
       const box = extraTextBox(key);
       if (!box) return;
-      box.text = event.target.value.slice(0, 5000);
+      box.text = value;
       project.visuals = draftVisuals;
     } else if (key.startsWith("copy.")) {
       project.copy ||= {};
-      project.copy[key.slice(5)] = event.target.value;
+      project.copy[key.slice(5)] = value;
     } else if (key.startsWith("galleryCaption:")) {
       const index = Number(key.slice(15));
       if (!project.gallery[index]) return;
-      project.gallery[index].caption = event.target.value;
+      project.gallery[index].caption = value;
       const captionInput = mediaList.children[index]?.querySelector('[data-media-field="caption"]');
-      if (captionInput) captionInput.value = event.target.value;
+      if (captionInput) captionInput.value = value;
     } else {
-      if (key === "software") project.software = event.target.value.split(",").map((item) => item.trim()).filter(Boolean);
-      else project[key] = event.target.value;
-      field(key).value = event.target.value;
+      if (key === "software") project.software = value.split(",").map((item) => item.trim()).filter(Boolean);
+      else project[key] = value;
+      field(key).value = value;
     }
     const element = detail.querySelector(`[data-edit-field="${key}"]`);
-    if (element) element.textContent = event.target.value;
+    if (element && element !== sourceElement) element.textContent = value;
+    if (sourceElement) control("projectVisualTextValue").value = value;
+    if (key === "description") syncDescriptionButton();
+  };
+  control("projectVisualTextValue").addEventListener("input", (event) => {
+    const text = activeSelection("text");
+    if (!text || selections.length > 1) return;
+    updateTextValue(text.key, event.target.value.slice(0, 5000));
+  });
+  const textArea = control("projectVisualTextValue");
+  const resizeHandle = control("projectVisualTextResize");
+  let textResize = null;
+  const setTextAreaHeight = (height) => {
+    textArea.style.height = `${Math.max(112, Math.min(Math.round(window.innerHeight * 0.8), Math.round(height)))}px`;
+  };
+  resizeHandle.addEventListener("pointerdown", (event) => {
+    textResize = { y: event.clientY, height: textArea.getBoundingClientRect().height };
+    resizeHandle.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  resizeHandle.addEventListener("pointermove", (event) => {
+    if (!textResize) return;
+    setTextAreaHeight(textResize.height + event.clientY - textResize.y);
+  });
+  const stopTextResize = () => { textResize = null; };
+  resizeHandle.addEventListener("pointerup", stopTextResize);
+  resizeHandle.addEventListener("pointercancel", stopTextResize);
+  resizeHandle.addEventListener("keydown", (event) => {
+    if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    setTextAreaHeight(textArea.getBoundingClientRect().height + (event.key === "ArrowDown" ? 24 : -24));
+  });
+  detail.addEventListener("dblclick", (event) => {
+    if (dialog.hidden || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const element = event.target.closest("[data-edit-field]");
+    if (!element || !detail.contains(element)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const key = element.dataset.editField;
+    if (inlineEdit?.element === element) return;
+    inlineEdit?.element.blur();
+    selections = [{ type: "text", key, index: -1 }];
+    renderSelection();
+    const initialHTML = element.innerHTML;
+    const initialValue = key.startsWith("extra:") ? extraTextBox(key)?.text || ""
+      : key.startsWith("copy.") || key.startsWith("galleryCaption:") ? element.innerText
+        : key === "software" ? project.software.join(", ") : project[key] || "";
+    element.textContent = initialValue;
+    element.setAttribute("contenteditable", "plaintext-only");
+    element.setAttribute("spellcheck", "true");
+    element.classList.add("is-inline-editing");
+    inlineEdit = { element, key, initialHTML, changed: false };
+    element.focus();
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    range.collapse(false);
+    const caret = window.getSelection();
+    caret.removeAllRanges();
+    caret.addRange(range);
+  }, true);
+  detail.addEventListener("input", (event) => {
+    if (event.target !== inlineEdit?.element) return;
+    const value = event.target.innerText.replace(/\r/g, "").slice(0, 5000);
+    inlineEdit.changed = true;
+    updateTextValue(inlineEdit.key, value, inlineEdit.element);
+  });
+  detail.addEventListener("keydown", (event) => {
+    if (event.target !== inlineEdit?.element) return;
+    if (event.key === "Escape" || (event.key === "Enter" && inlineEdit.key !== "description" && !inlineEdit.key.startsWith("extra:"))) {
+      event.preventDefault();
+      event.target.blur();
+    }
+  });
+  detail.addEventListener("focusout", (event) => {
+    if (event.target !== inlineEdit?.element) return;
+    const { element, initialHTML, changed } = inlineEdit;
+    element.removeAttribute("contenteditable");
+    element.removeAttribute("spellcheck");
+    element.classList.remove("is-inline-editing");
+    if (!changed) element.innerHTML = initialHTML;
+    inlineEdit = null;
   });
   control("projectVisualSize").addEventListener("input", (event) => {
     const texts = selections.filter((item) => item.type === "text");
@@ -887,9 +1023,10 @@
   const updateSelectedMedia = (event) => {
     const media = activeSelection("media");
     if (!media || selections.length > 1) return;
-    const src = control("projectVisualMediaSrc").value.trim();
-    if (mediaImport?.isAbsoluteSourcePath(src)) {
-      mediaImport.importSourcePath(src, (relativePath, type) => {
+    const entered = control("projectVisualMediaSrc").value.trim();
+    const src = mediaImport?.toSiteRelative(entered) || entered;
+    if (mediaImport?.isAbsoluteSourcePath(entered) && event?.target === control("projectVisualMediaSrc")) {
+      mediaImport.importSourcePath(entered, (relativePath, type) => {
         if (media.index < 0 && type === "pdf") {
           recordHistory("add-media");
           addMediaRow({ type, src: relativePath });
@@ -923,7 +1060,7 @@
       item.src = src;
       item.type = control("projectVisualMediaType").value;
       const row = mediaList.children[media.index];
-      row.querySelector('[data-media-field="src"]').value = src;
+      row.querySelector('[data-media-field="src"]').value = mediaImport?.fullPath(src) || src;
       row.querySelector('[data-media-field="type"]').value = item.type;
     }
     setStatus("");
@@ -975,6 +1112,19 @@
     project.gallery = collectMedia();
     mediaList.lastElementChild.querySelector('[data-media-field="src"]').focus();
   });
+  control("projectQuickAddMedia").addEventListener("click", () => {
+    control("projectEditorAdvanced").open = true;
+    control("projectEditAddMedia").click();
+    mediaList.lastElementChild?.scrollIntoView({ block: "center" });
+  });
+  control("projectQuickChooseFile").addEventListener("click", () => {
+    control("projectMediaImport").querySelector("[data-media-pick-file]").click();
+  });
+  control("projectQuickPastePath").addEventListener("click", () => {
+    const input = control("projectMediaImport").querySelector("[data-media-source-path]");
+    input.scrollIntoView({ block: "center" });
+    input.focus();
+  });
 
   form.addEventListener("input", (event) => {
     if (event.target.name === "cover" || event.target.dataset.mediaField === "src") mediaImport?.showCurrent(event.target.value);
@@ -986,6 +1136,7 @@
     else project[name] = value;
     const element = detail.querySelector(`[data-edit-field="${name}"]`);
     if (element) element.textContent = value;
+    if (name === "description") syncDescriptionButton();
     if (selection?.type === "text" && selection.key === name) control("projectVisualTextValue").value = value;
   });
   form.addEventListener("change", (event) => {
@@ -1021,7 +1172,7 @@
       if (event.target.dataset.mediaField === "src" && mediaImport?.isAbsoluteSourcePath(event.target.value)) {
         const row = event.target.closest(".project-editor-media-row");
         mediaImport.importSourcePath(event.target.value, (relativePath, type) => {
-          row.querySelector('[data-media-field="src"]').value = relativePath;
+          row.querySelector('[data-media-field="src"]').value = mediaImport?.fullPath(relativePath) || relativePath;
           if (type) row.querySelector('[data-media-field="type"]').value = type;
           recordHistory("gallery");
           project.gallery = collectMedia();

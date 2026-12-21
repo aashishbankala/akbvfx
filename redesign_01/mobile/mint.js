@@ -53,11 +53,15 @@
     ['Aug 2022','Graphic Designer & Editor','Franklin Joseph Project Consultant','Designed branded event posters and edited presentations in collaboration with a creative team.']
   ];
   const filters=['All','Houdini','Maya','Unreal','Nuke','Artwork'];
-  const matches=f=>projects.filter(p=>f==='All'||p.software.includes(f==='Unreal'?'Unreal Engine':f));
+  const software=window.AKBVFX_SOFTWARE||[];
+  const listedProjects=projects.filter(p=>p.slug!=='showreel-2026');
+  const matches=f=>listedProjects.filter(p=>f==='All'||p.software.includes(f==='Unreal'?'Unreal Engine':f));
+  const projectLogos=p=>(p.software||[]).map(name=>software.find(item=>item.name===name)).filter(Boolean)
+    .map(item=>`<span class="card-software-logo" title="${escapeText(item.name)}"><img src="${root+item.logo}" alt="${escapeText(item.name)} logo" loading="lazy"></span>`).join('');
   const label=p=>`<p class="category">${escapeText(p.kicker)}</p>`;
   function projectCards(list){
     return list.map(p=>`<a class="card" href="#work/${p.slug}">
-      <div class="cover"><img src="${thumbs[p.cover]}" loading="lazy" alt="">${p.coverType==='video'&&!reduced.matches?`<video muted playsinline loop preload="none" aria-hidden="true" data-src="${root+p.cover}"></video>`:''}<b aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V6a1.5 1.5 0 0 1 3 0v5l1-1a1.5 1.5 0 0 1 2.5.5 1.5 1.5 0 0 1 2.5 1 1.5 1.5 0 0 1 2 1.5v3c0 3-2 5-5 5h-2c-2 0-3.5-1-5-3l-2.5-3.5a1.6 1.6 0 0 1 2.5-2z"/><path d="M10.5 1v1M6 3l1 1M4 7h2M15 3l-1 1"/></g></svg></b></div>
+      <div class="cover"><img src="${thumbs[p.cover]||'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='}" loading="lazy" alt="">${p.coverType==='video'&&!reduced.matches?`<video muted playsinline loop preload="none" aria-hidden="true" data-src="${root+p.cover}"></video>`:''}<span class="card-software-logos">${projectLogos(p)}</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V6a1.5 1.5 0 0 1 3 0v5l1-1a1.5 1.5 0 0 1 2.5.5 1.5 1.5 0 0 1 2 1.5v3c0 3-2 5-5 5h-2c-2 0-3.5-1-5-3l-2.5-3.5a1.6 1.6 0 0 1 2.5-2z"/><path d="M10.5 1v1M6 3l1 1M4 7h2M15 3l-1 1"/></g></svg></b></div>
       ${label(p)}<h3>${escapeText(p.title)}</h3>
       <div class="tags"><span>${escapeText(p.date)}</span><span>${escapeText(p.software.join(' / '))}</span></div></a>`).join('');
   }
@@ -137,7 +141,7 @@
   background.poster=still.src;
   background.setAttribute('aria-hidden','true');
   // The existing Swedish Bar poster matches the shot one second in.
-  background.src=root+projects[4].cover+'#t=1';
+  background.src=root+heroProject.cover+'#t=1';
   still.replaceWith(background);
   let onScreen=false;
   function syncBackground(){
@@ -305,7 +309,7 @@
     }
   }
   function mountPlayer(p){
-    const next=projects[(projects.indexOf(p)+1)%projects.length];
+    const next=listedProjects[(listedProjects.indexOf(p)+1)%listedProjects.length]||listedProjects[0];
     breakdown.querySelector('.eyebrow').outerHTML='<h2 class="next-title">Next project</h2>';
     breakdown.querySelector('.card').outerHTML=projectCards([next]);
     breakdown.querySelector('h1').insertAdjacentHTML('beforebegin',label(p));
@@ -350,7 +354,7 @@
   function go(hash,initial=false){
     if(viewer.open)viewer.close();
     const work=/^#(work|art)(\/|-|$)/.test(hash);
-    if(work||initial)switchWork(hash);
+    if(work||initial||hash==='#home')switchWork(hash);
 
     const target=work?byId('work'):byId(hash.slice(1))||byId('home');
     const behavior=initial||reduced.matches?'instant':'smooth';

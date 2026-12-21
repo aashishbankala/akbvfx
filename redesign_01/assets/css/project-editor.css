@@ -88,7 +88,46 @@
 }
 
 .project-editor-header {
-  margin-bottom: 1.5rem;
+  display: block;
+  min-width: 0;
+  margin-bottom: 0.75rem;
+}
+
+.project-editor-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-width: 0;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 0 0.85rem;
+  border-bottom: 1px solid rgba(183, 221, 185, 0.22);
+  background: #0b130e;
+  box-shadow: 0 12px 20px rgba(11, 19, 14, 0.9);
+}
+
+.project-editor-primary-actions {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.project-editor .project-editor-primary-actions button {
+  min-width: 0;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.72rem;
+}
+
+.project-editor-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.project-editor .project-editor-quick-actions button {
+  min-width: 0;
+  padding: 0.45rem 0.25rem;
+  font-size: 0.72rem;
 }
 
 .project-editor-kicker {
@@ -318,12 +357,17 @@
 .project-visual-inspector,
 .project-visual-controls,
 .project-visual-page-controls,
+.project-media-import,
+.project-media-import > *,
+.project-media-path,
+.project-media-path > *,
 .project-editor-fields,
 .project-editor-media-fields,
 .project-editor-media-list,
 .project-editor-media-row {
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
 }
 
 .project-visual-inspector,
@@ -424,6 +468,26 @@ body.project-editing .project-edit-toolbar {
   accent-color: #75f59c;
 }
 
+.project-visual-inspector #projectVisualTextValue {
+  height: 12rem;
+  min-height: 7rem;
+  max-height: 80vh;
+  resize: vertical;
+}
+
+.project-text-resize-handle {
+  display: block;
+  padding: 0.4rem;
+  border: 1px solid rgba(183, 221, 185, 0.3);
+  border-radius: 8px;
+  color: #b7ddb9;
+  font-size: 0.7rem;
+  text-align: center;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
 .project-visual-media-library {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -466,6 +530,7 @@ body.project-editing .project-edit-toolbar {
 
 .project-media-import {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   margin-top: 1rem;
   padding-top: 1rem;
@@ -491,7 +556,23 @@ body.project-editing .project-edit-toolbar {
   color: #e3f4e3;
   font-size: 0.74rem;
   overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-all;
   user-select: text;
+}
+
+.project-media-import button,
+.project-media-import input,
+.project-media-import select,
+.project-media-import [data-media-import-status] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.project-media-import [data-media-import-status] {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .project-media-import [data-media-local-link]:not([hidden]) {
@@ -521,6 +602,50 @@ body.project-editing .project-edit-toolbar {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.45rem;
   align-items: start;
+}
+
+body.project-editing .gallery-grid > .gallery-item {
+  position: relative;
+}
+
+.detail-copy .project-description:empty {
+  display: none;
+}
+
+body.project-editing .project-add-description {
+  justify-self: start;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  border: 1px dashed rgba(183, 221, 185, 0.65);
+  border-radius: 12px;
+  background: rgba(16, 30, 21, 0.9);
+  color: #b7ddb9;
+  font: 700 0.85rem "Montserrat", sans-serif;
+  cursor: pointer;
+}
+
+body.project-editing .project-add-description:hover,
+body.project-editing .project-add-description:focus-visible {
+  border-color: #88eea4;
+  color: #88eea4;
+}
+
+body.project-editing .gallery-remove-button {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(9, 16, 12, 0.88);
+  color: white;
+  font: 700 1.45rem/1 sans-serif;
+  cursor: pointer;
 }
 
 .project-media-dropzone {
@@ -563,6 +688,15 @@ body.project-editing .detail-page [data-edit-media] {
 body.project-editing .detail-page [data-edit-field]:active,
 body.project-editing .detail-page [data-edit-media]:active {
   cursor: grabbing;
+}
+
+body.project-editing .detail-page [data-edit-field][contenteditable] {
+  cursor: text;
+  user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: 2px solid #88eea4;
+  outline-offset: 4px;
 }
 
 body.project-editing .gallery-grid > .gallery-item {

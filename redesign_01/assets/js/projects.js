@@ -145,7 +145,7 @@ window.AKBVFX_PROJECTS = [
     cover: "assets/media/projects/houdini-venom-tendrils.mp4",
     description:
       "A Houdini procedural animation study built around Venom-inspired tendril motion, organic growth, and controllable FX behavior. The project focuses on animated form, timing, and procedural setup design, rendered in Karma XPU.",
-    breakdownHeading: "Technical breakdowns and Process captures",
+    breakdownHeading: "Technical Process & BTS",
     gallery: [
       {
         type: "video",
@@ -381,10 +381,7 @@ const normalizeProjectEdit = (base, edit) => {
     renderer: projectText(value.renderer, base.renderer),
     description: projectText(value.description, base.description),
     copy: normalizeProjectCopy(value.copy),
-    breakdownHeading: projectText(
-      value.breakdownHeading,
-      base.breakdownHeading || "Technical Process & BTS"
-    ),
+    breakdownHeading: "Technical Process & BTS",
     software: Array.isArray(value.software)
       ? value.software.filter((item) => typeof item === "string").slice(0, 20).map((item) => item.slice(0, 100))
       : base.software,
@@ -431,7 +428,7 @@ const normalizeCustomProject = (input) => {
       : "image",
     cover: safeProjectMediaPath(input.cover) ? input.cover : "assets/images/project-placeholder.svg",
     description: projectText(input.description),
-    breakdownHeading: projectText(input.breakdownHeading, "Technical Process & BTS"),
+    breakdownHeading: "Technical Process & BTS",
     gallery: Array.isArray(input.gallery) ? input.gallery : [],
     visuals: input.visuals,
   };
@@ -576,3 +573,7 @@ window.AKBVFX_SOFTWARE = [
     logo: "assets/images/software/photoshop.png",
   },
 ];
+
+for (const project of window.AKBVFX_PROJECTS) {
+  project.breakdownHeading = "Technical Process & BTS";
+}

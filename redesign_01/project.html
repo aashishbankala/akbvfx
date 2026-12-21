@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
 <script>
-if (matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px)').matches) {
+if (!(new URLSearchParams(location.search).get('editor') === '1' && (location.protocol === 'file:' || ['localhost','127.0.0.1'].includes(location.hostname))) && matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px)').matches) {
   const page = location.pathname.split('/').pop();
   const slug = new URLSearchParams(location.search).get('slug');
   const sections = {'projects.html':'work','artwork.html':'art','about.html':'about'};
@@ -23,7 +23,8 @@ if (matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (ma
     <link rel="stylesheet" href="assets/css/project-editor.css?v=20261216-5" />
     <link rel="stylesheet" href="assets/css/color-library.css?v=20261201-1" />
     <link rel="stylesheet" href="assets/css/mobile-nav-motion.css?v=20261213-1" />
-  </head>
+  <script defer src="assets/js/logo-loader.js?v=2"></script>
+</head>
   <body>
     <div class="site-shell subpage-shell">
       <header class="topbar topbar-solid" data-reveal>
@@ -208,7 +209,7 @@ if (matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (ma
       </footer>
     </div>
 
-    <script src="assets/js/published-state.js?v=20261216-2"></script>
+    <script src="assets/js/published-state.js?v=20261221-import"></script>
     <script src="assets/js/projects.js?v=20261216-1"></script>
     <script src="assets/js/main.js?v=20261216-1"></script>
     <script src="assets/js/editor-local.js?v=20261201-1"></script>

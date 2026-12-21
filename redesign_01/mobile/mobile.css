@@ -86,3 +86,8 @@ body:has(dialog[open]){overflow:hidden}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .cover video.playing{opacity:1}
 .cover b{z-index:1}
+/* Center the loader mark on mobile without changing the desktop loader. */
+body .logo-loader img { --loader-logo-x: 0px; }
+body .logo-loader {
+  background: #5f9a6b !important;
+}

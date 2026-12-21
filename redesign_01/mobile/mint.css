@@ -229,3 +229,6 @@ body:has(dialog[open]) .page-scroll{overflow:visible}
 .timeline details[open].is-closing::before{transform-origin:bottom center;animation:experience-glow-tuck .24s ease-in both}
 @keyframes experience-glow-tuck{from{transform:scaleY(1);opacity:1}to{transform:scaleY(.12);opacity:0}}
 @media(prefers-reduced-motion:reduce){.timeline details[open].is-closing::before{animation:none;opacity:0}}
+.card-software-logos{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:5px;max-width:calc(100% - 70px);pointer-events:none}
+.card-software-logo{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border:1px solid #eef4ee30;border-radius:50%;background:#050807bf;box-shadow:0 3px 10px #0005}
+.card-software-logo img{display:block;position:static;width:20px;height:20px;max-width:20px;max-height:20px;object-fit:contain}
