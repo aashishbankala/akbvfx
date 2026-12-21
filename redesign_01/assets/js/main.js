@@ -128,6 +128,7 @@ const projectCard = (project, context = "grid") => {
   return `
   <a class="project-card" data-project="${escapeHTML(project.slug)}" href="project.html?slug=${encodeURIComponent(project.slug)}" aria-label="Open ${escapeHTML(project.title)}"${attr(cardStyle)}>
     ${createMedia(project, "project-media", cropStyle)}
+    <span class="project-card-click-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V6a1.5 1.5 0 0 1 3 0v5l1-1a1.5 1.5 0 0 1 2.5.5 1.5 1.5 0 0 1 2.5 1 1.5 1.5 0 0 1 2 1.5v3c0 3-2 5-5 5h-2c-2 0-3.5-1-5-3l-2.5-3.5a1.6 1.6 0 0 1 2.5-2z"/><path d="M10.5 1v1M6 3l1 1M4 7h2M15 3l-1 1"/></g></svg></span>
     ${projectSoftwareBadges(project, partStyle("badges"))}
     <div class="project-card-content" data-project-element="content"${attr(partStyle("content"))}>
       <p data-project-element="kicker"${attr(kickerStyle)}>${escapeHTML(project.kicker)}</p>
