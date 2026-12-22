@@ -89,5 +89,7 @@ body:has(dialog[open]){overflow:hidden}
 /* Center the loader mark on mobile without changing the desktop loader. */
 body .logo-loader img { --loader-logo-x: 0px; }
 body .logo-loader {
-  background: #5f9a6b !important;
+  background:
+    radial-gradient(ellipse 72% 84% at center, #73ad7e 0%, #6ba476aa 38%, transparent 100%),
+    linear-gradient(135deg, #203622 0%, #508856 50%, #203622 100%);
 }

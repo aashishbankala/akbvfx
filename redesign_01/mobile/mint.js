@@ -14,7 +14,7 @@
     ['LinkedIn','https://www.linkedin.com/in/aashish-kumar-bankala-3ab669327/'],
     ['Instagram','https://www.instagram.com/akb_vfx/']
   ];
-  const linkList=links.map(([label,url])=>`<a href="${url}" ${label==='Email'?'':'target="_blank" rel="noopener"'}>${label}<span aria-hidden="true">↗</span></a>`).join('');
+  const linkList=links.map(([label,url])=>`<a href="${url}" ${label==='Email'?'':'target="_blank" rel="noopener"'}>${label}<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4.5 15.5 15.5 4.5M5.5 4.5h10v10"/></svg></a>`).join('');
   document.querySelector('[name="theme-color"]').content='#090d0c';
   document.body.id='home';
   // Load type independently so a slow font request cannot hold up the layout.
@@ -34,14 +34,23 @@
   nameLink.href='#home';
   nameLink.textContent='Aashish Kumar';
   topBar.querySelector('.brand').replaceWith(nameLink);
-  document.querySelector('.contact').outerHTML=`<details class="reach"><summary class="contact">Get in touch <span aria-hidden="true">⌄</span></summary><div>${linkList}</div></details>`;
+  document.querySelector('.contact').outerHTML=`<div class="reach"><button type="button" class="contact" aria-expanded="false" aria-controls="reach-links">Get in touch <span aria-hidden="true">⌄</span></button><div id="reach-links" inert><div>${linkList}</div></div></div>`;
   const menu=document.querySelector('.reach');
+  const trigger=menu.querySelector('button');
+  const panel=menu.querySelector('#reach-links');
+  function setMenu(open){
+    if(open===menu.hasAttribute('open'))return;
+    menu.toggleAttribute('open',open);
+    trigger.setAttribute('aria-expanded',String(open));
+    panel.inert=!open;
+  }
+  trigger.onclick=()=>setMenu(!menu.hasAttribute('open'));
   document.addEventListener('click',e=>{
-    if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false;
+    if(!menu.contains(e.target)||e.target.closest('a'))setMenu(false);
   });
-  document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+  document.addEventListener('focusin',e=>{if(!menu.contains(e.target))setMenu(false)});
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}
+    if(e.key==='Escape'&&menu.hasAttribute('open')){setMenu(false);trigger.focus()}
   });
   const nav=document.querySelector('nav');
   nav.querySelector('[href="#art"]').remove();
@@ -61,7 +70,7 @@
   const label=p=>`<p class="category">${escapeText(p.kicker)}</p>`;
   function projectCards(list){
     return list.map(p=>`<a class="card" href="#work/${p.slug}">
-      <div class="cover"><img src="${thumbs[p.cover]||'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='}" loading="lazy" alt="">${p.coverType==='video'&&!reduced.matches?`<video muted playsinline loop preload="none" aria-hidden="true" data-src="${root+p.cover}"></video>`:''}<span class="card-software-logos">${projectLogos(p)}</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V6a1.5 1.5 0 0 1 3 0v5l1-1a1.5 1.5 0 0 1 2.5.5 1.5 1.5 0 0 1 2 1.5v3c0 3-2 5-5 5h-2c-2 0-3.5-1-5-3l-2.5-3.5a1.6 1.6 0 0 1 2.5-2z"/><path d="M10.5 1v1M6 3l1 1M4 7h2M15 3l-1 1"/></g></svg></b></div>
+      <div class="cover"><img src="${thumbs[p.cover]||'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='}" loading="lazy" alt="">${p.coverType==='video'&&!reduced.matches?`<video muted playsinline loop preload="none" aria-hidden="true" data-src="${root+p.cover}"></video>`:''}<span class="card-software-logos">${projectLogos(p)}</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V6a1.5 1.5 0 0 1 3 0v5l1-1a1.5 1.5 0 0 1 2.5.5 1.5 1.5 0 0 1 2.5 1 1.5 1.5 0 0 1 2 1.5v3c0 3-2 5-5 5h-2c-2 0-3.5-1-5-3l-2.5-3.5a1.6 1.6 0 0 1 2.5-2z"/><path d="M10.5 1v1M6 3l1 1M4 7h2M15 3l-1 1"/></g></svg></b></div>
       ${label(p)}<h3>${escapeText(p.title)}</h3>
       <div class="tags"><span>${escapeText(p.date)}</span><span>${escapeText(p.software.join(' / '))}</span></div></a>`).join('');
   }
@@ -81,7 +90,7 @@
       <div class="bio"><button class="bio-photo" type="button" data-open="0" aria-haspopup="dialog" aria-label="Enlarge portrait of Aashish Kumar Bankala"><img loading="lazy" src="${thumbs[portrait.src]}" alt="Aashish Kumar Bankala"></button>
       <div><h3>Aashish Kumar<br>Bankala</h3><span>VFX Artist &amp; CG Generalist</span>
       <p class="location">Based in Savannah, GA, USA <time aria-label="Savannah local time"></time></p></div></div>
-      <p class="copy">Currently exploring Houdini’s procedural workflows and Nuke's CG Integration. I'm currently enjoying learning new techniques and collaborating on exciting projects with new people.</p>
+      <p class="copy">Currently exploring Houdini’s procedural workflows and Nuke’s CG integration, I’m always looking to expand my skills, experiment with new techniques, and collaborate with creative people on exciting projects.</p>
       <p class="copy">Outside of VFX, I’m usually gaming, playing ping pong, badminton, or at the gym!</p>
       <h3>Project experience</h3>
       <div class="timeline">
@@ -258,11 +267,13 @@
       }
       warmup.unobserve(video);
     }
-  },{rootMargin:'500px 0px'});
+  },{rootMargin:'1100px 0px'});
   function syncVideos(){
     for(const video of visible){
       if(document.hidden||viewer.open||(document.fullscreenElement&&document.fullscreenElement!==video))video.pause();
-      else if(video.paused)video.play().catch(()=>{});
+      else if(video.paused&&!video.controls&&!video.webkitDisplayingFullscreen){
+        video.play().catch(()=>{});
+      }
     }
   }
   const observer=new IntersectionObserver(entries=>{
@@ -277,19 +288,34 @@
       }
     }
     syncVideos();
-  },{rootMargin:'-58px 0px -65px 0px'});
+  },{rootMargin:'-68px 0px -65px 0px'});
   document.addEventListener('visibilitychange',syncVideos);
   viewer.addEventListener('close',syncVideos);
   document.addEventListener('fullscreenchange',syncVideos);
+  function trackVideo(video){
+    video.muted=video.defaultMuted=video.playsInline=video.loop=true;
+    video.addEventListener('playing',()=>video.classList.add('playing'),{once:true});
+    video.addEventListener('canplay',()=>{if(visible.has(video))syncVideos()});
+    observer.observe(video);
+    warmup.observe(video);
+  }
+  const grid=byId('projects');
+  grid.innerHTML=projectCards(listedProjects);
+  grid.querySelectorAll('video').forEach(trackVideo);
   function switchWork(hash,animate=false){
-    observer.disconnect();
-    warmup.disconnect();
-    for(const video of visible)video.pause();
-    visible.clear();
+    for(const video of breakdown.querySelectorAll('video')){
+      observer.unobserve(video);
+      warmup.unobserve(video);
+      visible.delete(video);
+      video.pause();
+    }
     const p=projects.find(x=>hash==='#work/'+x.slug);
     const category=hash==='#art'?'Artwork':filters.find(f=>hash==='#work-'+f.toLowerCase())||'All';
-    byId('projects').hidden=!!p||category==='Artwork';
-    if(!byId('projects').hidden)byId('projects').innerHTML=projectCards(matches(category));
+    grid.hidden=!!p||category==='Artwork';
+    if(!grid.hidden){
+      const selected=new Set(matches(category));
+      listedProjects.forEach((item,i)=>{grid.children[i].hidden=!selected.has(item)});
+    }
     byId('artwork').hidden=category!=='Artwork';
     strip.hidden=!!p;
     document.querySelector('#work>h2').hidden=!!p;
@@ -297,12 +323,7 @@
     breakdown.innerHTML=p?detail(p):'';
     gallery=p?media:[];
     if(p)mountPlayer(p);
-    for(const video of document.querySelectorAll('.cover video')){
-      video.muted=video.defaultMuted=video.playsInline=video.loop=true;
-      video.addEventListener('playing',()=>video.classList.add('playing'),{once:true});
-      observer.observe(video);
-      warmup.observe(video);
-    }
+    breakdown.querySelectorAll('.cover video').forEach(trackVideo);
     if(!p){
       for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.page===category);
       positionPill(animate);
@@ -310,7 +331,7 @@
   }
   function mountPlayer(p){
     const next=listedProjects[(listedProjects.indexOf(p)+1)%listedProjects.length]||listedProjects[0];
-    breakdown.querySelector('.eyebrow').outerHTML='<h2 class="next-title">Next project</h2>';
+    breakdown.querySelector('.eyebrow').outerHTML='<h2 class="next-title">Next project<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h2>';
     breakdown.querySelector('.card').outerHTML=projectCards([next]);
     breakdown.querySelector('h1').insertAdjacentHTML('beforebegin',label(p));
     for(const tile of breakdown.querySelectorAll('button.tile')){
@@ -323,8 +344,7 @@
       if(thumbs[item.src])video.poster=thumbs[item.src];
       tile.replaceChildren(video);
       tile.setAttribute('aria-label','Open fullscreen: '+(item.title||item.caption||item.alt||p.title));
-      observer.observe(video);
-      warmup.observe(video);
+      trackVideo(video);
       tile.onclick=async e=>{
         e.stopPropagation();
         if(video.controls)return;
@@ -335,11 +355,19 @@
           video.removeEventListener('webkitendfullscreen',restore);
           video.controls=false;
           video.muted=true;
-          if(!visible.has(video))video.pause();
-          syncVideos();
+          // iOS can pause the video after its fullscreen exit event.
+          const resume=()=>{
+            if(!video.isConnected||video.controls)return;
+            const rect=video.getBoundingClientRect();
+            if(rect.height&&rect.bottom>68&&rect.top<innerHeight-65)visible.add(video);
+            syncVideos();
+          };
+          requestAnimationFrame(resume);
+          setTimeout(resume,300);
         };
         document.addEventListener('fullscreenchange',restore);
         video.addEventListener('webkitendfullscreen',restore);
+        if(!video.hasAttribute('src'))video.src=video.dataset.src;
         video.play().catch(()=>{});
         try{
           if(video.requestFullscreen)await video.requestFullscreen();
@@ -385,11 +413,12 @@
   }
   function highlight(){
     const top=workSection.getBoundingClientRect().top;
-    const reveal=top<=header.offsetHeight+17;
+    // Reveal before the scroll settles, allowing for mobile viewport shifts.
+    const reveal=top<=header.offsetHeight+48;
     const atHome=scroller.scrollTop<header.offsetHeight;
     header.classList.toggle('at-home',atHome);
     header.classList.toggle('revealed',reveal||atHome);
-    if(!reveal&&!atHome)menu.open=false;
+    if(!reveal&&!atHome)setMenu(false);
     const bottom=scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-2;
     const active=bottom?sections.at(-1):sections.filter(a=>byId(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.32).at(-1)||sections[0];
     for(const a of sections){
@@ -435,7 +464,8 @@
     if(parent!==window)parent.postMessage({page:hash},'*');
   };
   main.addEventListener('click',e=>{
-    if(e.target.closest('[data-open]')&&!e.target.controls)visible.forEach(v=>v.pause());
+    const opener=e.target.closest('[data-open]');
+    if(opener&&!opener.querySelector('video'))visible.forEach(v=>v.pause());
     if(e.target.closest('.bio-photo'))media=[portrait];
     else media=e.target.closest('.hero')?[reel]:e.target.closest('.art')?art:gallery;
   },true);
@@ -476,8 +506,10 @@
   if(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname)){
     const tools=document.createElement('script');
     tools.src='hero-layout.js?v=7';
+    tools.onerror=applyHeroDefaults;
     document.head.append(tools);
-  }else{
+  }else applyHeroDefaults();
+  function applyHeroDefaults(){
     // The network preview cannot access the editor's browser storage.
     // Apply the exported defaults directly, without enabling editing controls.
     const d=window.akbHeroDefaults;

@@ -2,7 +2,7 @@ html:has(body#home),body#home{overflow:hidden}
 body#home{padding-bottom:0}
 .page-scroll{height:100vh;height:100dvh;overflow:auto;overscroll-behavior-y:contain;padding-bottom:calc(114px + env(safe-area-inset-bottom))}
 body:has(dialog[open]) .page-scroll{overflow:hidden}
-:root{--mint:#a6efb5;--dim:#b1bcb6;--pad:clamp(16px,4vw,42px);--bar:calc(58px + env(safe-area-inset-top));background:#090d0c;color:#f6f8f5}
+:root{--mint:#a6efb5;--dim:#b1bcb6;--pad:clamp(16px,4vw,42px);--bar:calc(68px + env(safe-area-inset-top));background:#090d0c;color:#f6f8f5}
 .hero .eyebrow,.bio span,.location,#about>.copy,#breakdown .copy{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em}
 .hero em,.brand span,.contact span,dt{color:var(--mint)}
 .hero:after{background:linear-gradient(#060b0bdf,transparent 24%,#090d0c12 36%,#090d0cdd 65%,#090d0c 84%)}
@@ -33,8 +33,9 @@ dialog{background:#050706;touch-action:pinch-zoom;overscroll-behavior:contain;us
 dialog::backdrop{background:transparent}
 dialog[open]{grid-template-rows:1fr;padding:0;overflow:hidden}
 dialog .frame img{-webkit-user-drag:none}
-dialog .close,dialog .pager button{position:absolute;display:grid;place-items:center;width:46px;height:46px;padding:0;color:#baffc9;background:#112c20df;border:1px solid #a6efb575;box-shadow:0 3px 14px #0005;z-index:2}
+dialog .close,dialog .pager button{position:absolute;display:grid;place-items:center;width:46px;height:46px;padding:0;color:#fafafa;background:#181a1ce0;border:1px solid #ffffff63;box-shadow:0 3px 14px #0005;z-index:2}
 dialog button svg{width:24px;height:24px;stroke-width:2;stroke-linecap:round;pointer-events:none}
+dialog button:focus-visible{outline-color:#fff9}
 dialog .close{top:calc(14px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right))}
 dialog .pager{position:absolute;inset:0;width:100%;pointer-events:none}
 dialog .pager button{top:calc(50% - 23px);pointer-events:auto}
@@ -44,14 +45,24 @@ dialog .pager span{position:absolute;bottom:calc(22px + env(safe-area-inset-bott
 summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 .reach{position:relative}
-.reach summary span{transition:transform .22s;width:8px;height:8px;font-size:0;border:solid var(--mint);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.reach[open] summary span{transform:translateY(2px) rotate(225deg)}
-.reach div{position:absolute;right:0;top:100%;width:184px;padding:4px 15px;border-radius:18px;background:#101914;border:1px solid #ffffff25;box-shadow:0 12px 36px #0007}
+header:not(.at-home) .reach{top:-1px}
+.reach button span{transition:transform .22s;width:9px;height:9px;font-size:0;background:var(--mint);clip-path:polygon(70% 0,100% 0,100% 100%,0 100%,0 70%,70% 70%);transform:translateY(-2px) rotate(45deg)}
+.reach[open] button span{transform:translateY(2px) rotate(225deg)}
+#reach-links{position:absolute;right:0;top:100%;width:184px;display:grid;grid-template-rows:0fr;border-radius:18px;overflow:hidden;background:#101914e6;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;box-shadow:0 12px 30px #0000}
+#reach-links>div{min-height:0;overflow:hidden;padding-inline:16px}
+#reach-links a:first-child{margin-top:5px}
+#reach-links a:last-child{margin-bottom:5px}
+.reach[open] #reach-links{grid-template-rows:1fr;opacity:1;box-shadow:0 12px 30px #0006}
+#reach-links::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff25;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  #reach-links{transition:grid-template-rows .14s ease-in,opacity .14s ease-in,box-shadow .14s ease-in}
+  .reach[open] #reach-links{transition-duration:.2s;transition-timing-function:cubic-bezier(.22,.68,.32,1)}
+}
 .reach a{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px}
 .reach a+a,.timeline details{border-top:1px solid #ffffff20}
 main>section{scroll-margin-top:22px;margin-top:62px}
 #work{margin-top:8px;scroll-margin-top:calc(var(--bar) + 16px)}
-#work>h2{min-height:calc(var(--bar) - 8px)}
+#work>h2{min-height:calc(50px + env(safe-area-inset-top))}
 h2{font-size:clamp(36px,10vw,54px)}
 .switch{display:flex;position:sticky;top:calc(var(--bar) + 8px);z-index:3;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:2px;margin:18px 0 20px;padding:4px;border:1px solid #ffffff56;border-radius:32px;background:linear-gradient(105deg,#a6efb519,transparent 65%,#a6efb50a),#0b110e;box-shadow:0 4px 12px #0003}
 .switch::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:var(--pill-width,0px);transform:translateX(var(--pill-x,0px));background:linear-gradient(155deg,#c1f6c7,var(--mint));box-shadow:0 2px 6px #0005;border-radius:30px;pointer-events:none}
@@ -64,7 +75,7 @@ sup{font-size:10px;font-weight:500}
 .bio{display:grid;grid-template-columns:clamp(104px,34vw,162px) minmax(0,1fr);gap:clamp(12px,4vw,20px);margin-top:24px;font-size:clamp(14px,4vw,16px)}
 .bio-photo{position:relative;border-radius:16px;cursor:zoom-in;touch-action:manipulation}
 .bio-photo img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 45%;border-radius:inherit}
-.bio-photo::after{content:"⤢";position:absolute;right:6px;bottom:6px;background:#09100ec9;color:white;border-radius:50%;font:16px/24px Arial;width:24px}
+.bio-photo::after{content:"";position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:#09100ec9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 11.5l9-9M7.5 2.5h4v4M2.5 7.5v4h4' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat}
 .bio>div{display:flex;flex-direction:column;min-height:clamp(156px,44vw,204px)}
 .bio h3{margin:auto 0 6px;font-size:clamp(22px,6.5vw,28px);line-height:1.06}
 .bio span{text-wrap:balance;line-height:1.3}
@@ -82,17 +93,19 @@ sup{font-size:10px;font-weight:500}
 #contact{padding:30px 0;border-top:1px solid #ffffff25}
 #contact .back{display:flex;width:fit-content;margin:28px 0 0 auto}
 .address{color:var(--mint);overflow-wrap:anywhere;font-size:clamp(18px,5.6vw,25px);font-weight:700;letter-spacing:-.025em}
-header{position:sticky;top:0;z-index:6;background:#09100ee0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18;padding:calc(6.5px + env(safe-area-inset-top)) 16px 6.5px}
-.name-link{letter-spacing:-.04em;font-size:clamp(16px,4.7vw,19.5px);font-weight:800}
+header{position:sticky;top:0;z-index:6;border-bottom:1px solid #ffffff18;height:var(--bar);padding:calc(11px + env(safe-area-inset-top)) 16px 8px}
+/* Keep the bar's blur on a sibling so the dropdown can sample the page. */
+header:not(.at-home)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#09100ee0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.name-link{letter-spacing:-.04em;font-size:clamp(17px,5.55vw,23px);font-weight:800;line-height:1;position:relative;top:-3px}
 header.at-home .name-link{display:none}
-header.at-home{justify-content:flex-end;position:relative;top:8px;background:none;border:0;height:var(--bar);backdrop-filter:none;-webkit-backdrop-filter:none}
+header.at-home{justify-content:flex-end;position:relative;top:19px;background:none;border:0;height:var(--bar);backdrop-filter:none;-webkit-backdrop-filter:none}
 
 
 
 header:not(.revealed){position:relative}
-header .reach summary.contact,header .reach[open] summary.contact{color:#fff;background:#ffffff08;border:1px solid #ffffff75;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
+header .reach button.contact,header .reach[open] button.contact{color:#fff;background:#ffffff08;border:1px solid #ffffff75;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:none}
 .contact,.back{padding:0 16px;justify-content:center}
-.contact{font-size:13px;padding:0 13px}
+.contact{font-size:14px;min-height:48px;padding:0 clamp(12px,4vw,18px)}
 header{transform:translateY(-100%);visibility:hidden;transition:transform .24s ease,visibility 0s .24s}
 header.revealed{transform:none;visibility:visible;transition-delay:0s}
 .hero{margin-top:calc(-1 * var(--bar))}
@@ -110,20 +123,20 @@ main>section{scroll-margin-top:calc(83px + env(safe-area-inset-top))}
 #breakdown h1{margin:0 0 20px;line-height:1.09}
 #breakdown .copy{margin:20px auto;overflow-wrap:anywhere;line-height:1.6}
 #breakdown dl{grid-template-columns:repeat(2,minmax(0,1fr));text-align:left;gap:20px 24px;align-items:start}
-#breakdown dt{font-size:14px;color:var(--dim);font-weight:500}
+#breakdown dt{font-size:14px;color:var(--mint);font-weight:500}
 #breakdown dd{margin:6px 0 0;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
-#breakdown .next-title{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:clamp(25px,7vw,34px);line-height:1.15;letter-spacing:-.04em}
-#breakdown .next-title::before{content:"";width:4px;height:.84em;border-radius:4px;background:var(--mint)}
-#breakdown .row h2{font-size:clamp(26px,7vw,38px)}
+#breakdown .next-title{display:flex;align-items:center;gap:12px;margin-bottom:16px;justify-content:space-between}
+.reach a svg,#breakdown .next-title svg{display:block;flex:none;color:var(--mint);width:19px;height:19px;stroke-width:2;stroke-linecap:round}
+#breakdown .next-title svg{width:24px;height:24px}
+#breakdown .row h2,#breakdown .next-title{font-size:clamp(22px,5.7vw,30px)}
 #breakdown .tile video{aspect-ratio:16/9;object-fit:contain;background:#000}
 #breakdown .tile video:not([controls]){pointer-events:none}
 #breakdown .tile video:fullscreen{width:100%;height:100%}
 @media(prefers-reduced-motion:no-preference){
-  .reach[open] summary,.timeline details[open] summary{background:linear-gradient(transparent,#a6efb50b);box-shadow:0 6px 10px -9px #0009}
-  .reach[open] div{transform-origin:top right}
+  .reach[open] button,.timeline details[open] summary{background:linear-gradient(transparent,#a6efb50b);box-shadow:0 6px 10px -9px #0009}
   .pill,.back,.contact,.directory a,.tile,.art button,.card{transition:transform .18s ease,box-shadow .18s ease}
   :is(.pill,.back,.contact,.directory a,.tile,.art button,.card):active{transform:scale(.975);box-shadow:0 4px 12px #0004}
-  .reach[open] div,.timeline details[open] p,#breakdown{animation:enter .28s ease-out}
+  .timeline details[open] p,#breakdown{animation:enter .28s ease-out}
 }
 
 
@@ -131,7 +144,7 @@ main>section{scroll-margin-top:calc(83px + env(safe-area-inset-top))}
 
 .hero>video{position:absolute;inset:0;height:84%;width:100%;object-fit:cover;object-position:49% 42%;z-index:-2}
 .hero .pill{border-radius:10px}
-header.revealed:not(.at-home) .reach summary.contact{background:linear-gradient(125deg,#ffffff21,#ffffff0c);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px #ffffff15}
+header.revealed:not(.at-home) .reach button.contact{background:linear-gradient(125deg,#ffffff21,#ffffff0c);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px #ffffff15}
 
 /* Use the document scrollport so mobile browser chrome can collapse. */
 html:has(body#home),body#home{overflow:visible}

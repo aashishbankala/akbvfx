@@ -122,7 +122,7 @@ function render(){
 }
 if(new URLSearchParams(location.search).get('compare')==='mint'){
   const script=document.createElement('script');
-  script.src='mint.js?v=60';
+  script.src='mint.js?v=66';
   document.head.append(script);
 }else{
   window.addEventListener('hashchange',render);

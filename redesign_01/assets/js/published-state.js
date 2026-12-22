@@ -190,7 +190,7 @@ window.AKBVFX_PUBLISHED_STATE = {
         {
           "type": "video",
           "src": "assets/media/projects/venom-breakdown/concept_flipbook_cropped.mp4",
-          "caption": "Concept flipbook: early procedural motion idea.",
+          "caption": "Concept flipbook exploring the overall motion of the tendril mass.",
           "alt": "",
           "radius": 14,
           "layout": "half"
@@ -198,7 +198,7 @@ window.AKBVFX_PUBLISHED_STATE = {
         {
           "type": "video",
           "src": "assets/media/projects/venom-breakdown/trial_1.mp4",
-          "caption": "Trial capture: first tendril behavior test.",
+          "caption": "Initial motion study of individual tendrils.",
           "alt": "",
           "radius": 14,
           "layout": "half"
@@ -206,28 +206,28 @@ window.AKBVFX_PUBLISHED_STATE = {
         {
           "type": "video",
           "src": "assets/media/projects/venom-breakdown/venom_progress_01.mp4",
-          "caption": "Progress capture: procedural tendril motion test.",
+          "caption": "Procedural animation test showing how the tendrils move together.",
           "alt": "",
           "radius": 14
         },
         {
           "type": "video",
           "src": "assets/media/projects/venom-breakdown/venom_progress_02.mp4",
-          "caption": "Progress capture: refined tendril behavior and timing.",
+          "caption": "Timing pass refining the pace and flow of the tendrils.",
           "alt": "",
           "radius": 14
         },
         {
           "type": "video",
           "src": "assets/media/projects/houdini-venom-tendrils.mp4",
-          "caption": "Final Venom tendrils procedural animation preview.",
+          "caption": "Final procedural animation of the Venom tendrils.",
           "alt": "",
           "radius": 14
         },
         {
           "type": "image",
           "src": "assets/media/projects/venom-breakdown/venom_ref.jpg",
-          "caption": "Reference board and final comparison.",
+          "caption": "Visual references alongside the final animation.",
           "alt": "",
           "radius": 14,
           "layout": "wide"
@@ -235,7 +235,7 @@ window.AKBVFX_PUBLISHED_STATE = {
         {
           "type": "pdf",
           "src": "assets/media/projects/venom-breakdown/BankalaAashishKumar_ProceduralAnimation_Breakdown.pdf",
-          "caption": "BankalaAashishKumar_ProceduralAnimation_Breakdown",
+          "caption": "Venom Tendrils — Procedural Animation Breakdown",
           "alt": "",
           "radius": 18
         }
