@@ -1,16 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-<script>
-if (!(new URLSearchParams(location.search).get('editor') === '1' && (location.protocol === 'file:' || ['localhost','127.0.0.1'].includes(location.hostname))) && matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse) and (max-width: 1366px)').matches) {
-  const page = location.pathname.split('/').pop();
-  const slug = new URLSearchParams(location.search).get('slug');
-  const sections = {'projects.html':'work','artwork.html':'art','about.html':'about'};
-  const section = page === 'project.html' && slug ? 'work/' + encodeURIComponent(slug) : sections[page] || 'home';
-  location.replace('mobile/index.html?compare=mint#' + section);
-}
-</script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="AKB VFX project detail page." />
@@ -18,13 +8,8 @@ if (!(new URLSearchParams(location.search).get('editor') === '1' && (location.pr
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261216-1" />
-    <link rel="stylesheet" href="assets/css/footer-theme.css?v=20261128-1" />
-    <link rel="stylesheet" href="assets/css/project-editor.css?v=20261216-5" />
-    <link rel="stylesheet" href="assets/css/color-library.css?v=20261201-1" />
-    <link rel="stylesheet" href="assets/css/mobile-nav-motion.css?v=20261213-1" />
-  <script defer src="assets/js/logo-loader.js?v=2"></script>
-</head>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
   <body>
     <div class="site-shell subpage-shell">
       <header class="topbar topbar-solid" data-reveal>
@@ -71,122 +56,6 @@ if (!(new URLSearchParams(location.search).get('editor') === '1' && (location.pr
 
       <main id="projectDetail"></main>
 
-      <div class="project-edit-toolbar" aria-label="Project editing actions" hidden>
-        <button class="project-edit-history" id="projectUndoQuick" type="button" aria-keyshortcuts="Control+Z" disabled>Undo</button>
-        <button class="project-edit-history" id="projectRedoQuick" type="button" aria-keyshortcuts="Control+Shift+Z" disabled>Redo</button>
-        <button class="project-edit-open" id="projectEditOpen" type="button" aria-haspopup="dialog" aria-controls="projectEditor">Edit project</button>
-      </div>
-      <aside class="project-editor" id="projectEditor" role="dialog" aria-modal="false" aria-labelledby="projectEditorTitle" hidden>
-        <form id="projectEditForm">
-          <div class="project-editor-sticky">
-            <div class="project-editor-header">
-              <p class="project-editor-kicker">Project editor</p>
-              <h2 id="projectEditorTitle">Edit project</h2>
-            </div>
-            <div class="project-editor-primary-actions" aria-label="Project edit actions">
-              <button class="project-editor-save" type="submit">Save changes</button>
-              <button id="projectEditClose" type="button">Cancel</button>
-              <button id="projectEditUndoTop" type="button" aria-keyshortcuts="Control+Z" disabled>Undo</button>
-              <button id="projectEditRedoTop" type="button" aria-keyshortcuts="Control+Shift+Z" disabled>Redo</button>
-            </div>
-            <div class="project-editor-quick-actions" aria-label="Media shortcuts">
-              <button id="projectQuickAddMedia" type="button">Add media</button>
-              <button id="projectQuickChooseFile" type="button">Choose file</button>
-              <button id="projectQuickPastePath" type="button">Paste path</button>
-            </div>
-          </div>
-
-          <section class="project-visual-inspector" aria-label="Visual editing controls">
-            <p class="project-visual-hint">Double-click page text to type directly, or click once to edit it here. Add a text box or duplicate selected text, then drag it into place. Drag BTS media to reorder it in the grid. Ctrl+C and Ctrl+V copy and paste selected text boxes. Shift-click or Ctrl-click to select more. Text dragging snaps to the 8 px grid, nearby elements, and margins. Hold Ctrl while dragging text to move freely. Ctrl+Z undoes; Ctrl+Shift+Z redoes, including after saving.</p>
-            <div class="project-text-box-actions">
-              <button id="projectAddTextBox" type="button">Add text box</button>
-              <button id="projectDuplicateTextBox" type="button" disabled>Duplicate selected text</button>
-              <button id="projectRemoveTextBox" type="button" hidden>Remove text box</button>
-            </div>
-            <h3 id="projectVisualSelection">Select an element on the page</h3>
-            <div id="projectVisualText" class="project-visual-controls" hidden>
-              <label>Text<textarea id="projectVisualTextValue" rows="5" maxlength="5000"></textarea>
-                <span id="projectVisualTextResize" class="project-text-resize-handle" role="separator" aria-label="Resize text editor" aria-orientation="horizontal" tabindex="0">Drag to resize text area</span>
-              </label>
-              <label>Text size <output id="projectVisualSizeOutput"></output><input id="projectVisualSize" type="range" min="12" max="128" step="1" /></label>
-              <label>Text color<input id="projectVisualColor" type="color" /></label>
-            </div>
-            <div id="projectVisualMedia" class="project-visual-controls" hidden>
-              <label>Media type<select id="projectVisualMediaType"><option value="video">Video</option><option value="image">Image</option><option value="pdf">PDF</option></select></label>
-              <label>Media path or URL<input id="projectVisualMediaSrc" type="text" /></label>
-              <label>Corner radius <output id="projectVisualRadiusOutput"></output><input id="projectVisualRadius" type="range" min="0" max="64" step="1" /></label>
-              <div id="projectVisualMediaLibrary" class="project-visual-media-library" aria-label="Existing site media"></div>
-            </div>
-            <section class="project-media-import" id="projectMediaImport" aria-label="Import project media">
-              <h3>Import media</h3>
-              <p>Full path of selected media</p>
-              <div class="project-media-path"><code data-media-current-path></code><button type="button" data-media-copy-path>Copy path</button></div>
-              <p>Site media folder</p>
-              <code class="project-media-destination" data-media-destination></code>
-              <button type="button" data-media-connect-folder hidden>Connect site folder</button>
-              <a data-media-local-link target="_blank" rel="noopener" hidden>Open local editor for uploads</a>
-              <div class="project-media-dropzone" data-media-dropzone>Drop a video, image, or PDF here</div>
-              <label>Use imported file as<select data-media-place><option value="selected">Selected media, or add to gallery</option><option value="gallery">New gallery item</option><option value="cover">Project cover</option></select></label>
-              <button type="button" data-media-pick-file>Choose a file</button>
-              <input type="file" data-media-file-input accept="video/*,image/*,application/pdf" hidden />
-              <label>Or paste a full file path<input type="text" data-media-source-path placeholder="C:\Users\aashi\Downloads\video.mp4" /></label>
-              <button type="button" data-media-import-path>Use pasted path</button>
-              <p data-media-import-status role="status" aria-live="polite"></p>
-            </section>
-            <div id="projectVisualPosition" class="project-visual-position" hidden>
-              <label>X position<input id="projectVisualX" type="number" min="-500" max="500" step="1" /></label>
-              <label>Y position<input id="projectVisualY" type="number" min="-500" max="500" step="1" /></label>
-            </div>
-            <div class="project-visual-page-controls">
-              <h3>Page style</h3>
-              <label>Accent color<input id="projectVisualAccent" type="color" value="#b7ddb9" /></label>
-              <label>Details gradient start<input id="projectVisualGradientStart" type="color" value="#244a30" /></label>
-              <label>Details gradient end<input id="projectVisualGradientEnd" type="color" value="#08110b" /></label>
-              <label>Gradient angle <output id="projectVisualAngleOutput"></output><input id="projectVisualAngle" type="range" min="0" max="360" step="1" value="130" /></label>
-            </div>
-          </section>
-
-          <details class="project-editor-advanced" id="projectEditorAdvanced">
-            <summary>All fields and gallery media</summary>
-
-          <div class="project-editor-fields">
-            <label>Project title<input name="title" type="text" required maxlength="160" /></label>
-            <label>Category line<input name="kicker" type="text" maxlength="240" /></label>
-            <label>Project date<input name="date" type="text" maxlength="100" /></label>
-            <label>Responsibility<input name="role" type="text" maxlength="500" /></label>
-            <label>Primary software<input name="software" type="text" maxlength="500" placeholder="Houdini, Nuke" /></label>
-            <label id="projectRendererField">Renderer<input name="renderer" type="text" maxlength="160" /></label>
-            <label class="project-editor-full">Description<textarea name="description" rows="5" maxlength="5000"></textarea></label>
-            <label class="project-editor-full">Media heading<input name="breakdownHeading" type="text" maxlength="160" /></label>
-            <label>Cover type<select name="coverType"><option value="video">Video</option><option value="image">Image</option></select></label>
-            <label>Cover media path or URL<input name="cover" type="text" required maxlength="1000" /></label>
-          </div>
-
-          <section class="project-editor-gallery" aria-labelledby="projectEditorGalleryTitle">
-            <div class="project-editor-gallery-heading">
-              <div>
-                <h3 id="projectEditorGalleryTitle">Gallery media</h3>
-                <p>Drop a file into Import media above, or paste its full local path into a media field. The editor copies it into the site media folder.</p>
-              </div>
-              <button id="projectEditAddMedia" type="button">Add media</button>
-            </div>
-            <div id="projectEditMediaList" class="project-editor-media-list"></div>
-          </section>
-          </details>
-
-          <p id="projectEditStatus" class="project-editor-status" role="status" aria-live="polite"></p>
-          <div class="project-editor-actions">
-            <button class="project-editor-save" type="submit">Save changes</button>
-            <button id="projectEditUndo" type="button" disabled>Undo</button>
-            <button id="projectEditRedo" type="button" disabled>Redo</button>
-            <button id="projectEditExport" type="button">Export backup</button>
-            <label class="project-editor-import">Import backup<input id="projectEditImport" type="file" accept="application/json,.json" /></label>
-            <button id="projectEditReset" type="button">Reset this project</button>
-          </div>
-          <p class="project-editor-note">Changes and undo history are saved in this browser. Export a backup to move project content to another browser or device.</p>
-        </form>
-      </aside>
-
       <footer class="site-footer" data-reveal>
         <div class="footer-main">
           <div class="footer-brand-block">
@@ -195,7 +64,7 @@ if (!(new URLSearchParams(location.search).get('editor') === '1' && (location.pr
             </a>
             <div class="footer-copy">
               <p class="eyebrow">Contact</p>
-              <h2><span>AKB</span><span class="footer-mark-green">VFX</span></h2>
+              <h2>AKB VFX</h2>
               <p>Aashish Kumar Bankala · VFX Artist focused on FX, Environments, and cinematic visual storytelling</p>
             </div>
           </div>
@@ -209,13 +78,7 @@ if (!(new URLSearchParams(location.search).get('editor') === '1' && (location.pr
       </footer>
     </div>
 
-    <script src="assets/js/published-state.js?v=20261227-trims"></script>
-    <script src="assets/js/projects.js?v=20261222-captions"></script>
-    <script src="assets/js/main.js?v=20261216-1"></script>
-    <script src="assets/js/editor-local.js?v=20261201-1"></script>
-    <script src="assets/js/editor-snap.js?v=20261128-1"></script>
-    <script src="assets/js/media-import.js?v=20261216-3"></script>
-    <script src="assets/js/color-library.js?v=20261201-5"></script>
-    <script src="assets/js/project-editor.js?v=20261216-8"></script>
+    <script src="assets/js/projects.js"></script>
+    <script src="assets/js/main.js"></script>
   </body>
 </html>
