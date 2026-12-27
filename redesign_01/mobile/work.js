@@ -7,3 +7,13 @@ if (Array.isArray(window.AKBVFX_PROJECTS)) {
 for (const project of portfolio.projects) {
   if (!portfolio.thumbs[project.cover] && project.coverType === "image") portfolio.thumbs[project.cover] = "../" + project.cover;
 }
+
+for (const [cover,poster] of Object.entries({
+  "assets/media/projects/AIRPODS_FULL_BREAKDOWN_5MB.mp4": "previews/airpods-cg-integration-cover.jpg",
+  "assets/media/projects/houdini-venom-tendrils-edit-75ab9ecc.mp4": "previews/houdini-venom-tendrils-cover.jpg",
+  "assets/media/projects/houdini-procedural-texturing-programming-edit-428442aa.mp4": "previews/houdini-procedural-texturing-programming-cover.jpg",
+  "assets/media/projects/unreal-one-last-time-cybercity-john-wick-edit-43df914d.mp4": "previews/unreal-one-last-time-cybercity-cover.jpg",
+  "assets/media/projects/maya-swedish-bar-edit-9c16eaed.mp4": "previews/maya-swedish-bar-cover.jpg",
+  "assets/media/projects/houdini-procedural-building-edit-f1cecb15.mp4": "previews/houdini-procedural-building-cover.jpg",
+  "assets/media/projects/unreal-aliens-lookdev-edit-18f20d3b.mp4": "previews/unreal-aliens-lookdev-cover.jpg"
+})) portfolio.thumbs[cover]=poster;
